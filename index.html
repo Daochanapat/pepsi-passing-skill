@@ -163,8 +163,8 @@
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 5px 4px calc(5px + var(--safe-bot));
+      grid-template-columns: repeat(6, 1fr);
+      padding: 5px 2px calc(5px + var(--safe-bot));
     }
     .b-tab {
       border: none;
@@ -176,12 +176,12 @@
       justify-content: center;
       gap: 2px;
       font-family: inherit;
-      font-size: 10.5px;
+      font-size: 9.8px;
       font-weight: 700;
-      padding: 4px 2px;
+      padding: 4px 1px;
       cursor: pointer;
     }
-    .b-tab .ico { font-size: 18px; line-height: 1; }
+    .b-tab .ico { font-size: 17px; line-height: 1; }
     .b-tab.active { color: var(--sage); }
 
     @media (min-width: 820px) {
@@ -386,6 +386,295 @@
     }
     .drill-answer.show { display: block; }
 
+    /* Human Asset Journey Checklist Styles */
+    .case-bar {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .case-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .case-chip {
+      border: 1.5px solid var(--border);
+      background: #F8FAF9;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .case-chip.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFF;
+    }
+    .case-add-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .case-input {
+      flex: 1;
+      min-width: 150px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ink-dark);
+      outline: none;
+    }
+    .case-input:focus { border-color: var(--sage); }
+    .route-select {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .privacy-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-banner {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F1F7F4 100%);
+      border: 1.5px solid var(--sage-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .status-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .status-now-tag {
+      display: inline-block;
+      background: var(--sage);
+      color: #FFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 5px;
+    }
+    .status-now-title {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .pct-pill {
+      background: var(--champ-soft);
+      border: 1px solid var(--champ-border);
+      color: #6B5023;
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .prog-track {
+      height: 10px;
+      background: #E2ECE8;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--sage) 0%, #3A8B7A 100%);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+    .stepper-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .step-dot {
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      border-radius: 11px;
+      padding: 6px 4px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .step-dot .sd-num { display: block; font-size: 0.78rem; font-weight: 700; color: var(--ink); }
+    .step-dot .sd-sub { display: block; font-size: 0.68rem; color: var(--muted); margin-top: 1px; }
+    .step-dot.done { background: var(--sage-soft); border-color: var(--sage); }
+    .step-dot.done .sd-num { color: var(--sage); }
+    .step-dot.current { background: var(--champ-soft); border-color: var(--champ); box-shadow: 0 0 0 2px rgba(156,124,70,0.16); }
+    .step-dot.current .sd-num { color: #745520; }
+
+    .gap-box {
+      background: #FFF9F2;
+      border: 1.5px solid #F1C99B;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+    .gap-box.all-good {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+      color: var(--ink);
+    }
+    .gap-box h4 {
+      margin: 0 0 5px;
+      font-size: 0.86rem;
+      color: #9A4D0C;
+    }
+    .gap-box.all-good h4 { color: var(--sage); }
+    .gap-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #5C3A16;
+    }
+    .gap-box li { margin-bottom: 3px; }
+
+    .step-card {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      scroll-margin-top: 84px;
+    }
+    .step-card.is-current { border-color: var(--champ); box-shadow: 0 4px 16px rgba(156,124,70,0.08); }
+    .step-card.is-done { border-color: var(--sage-border); }
+    .step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .step-badge {
+      display: inline-block;
+      background: var(--ink);
+      color: #FFF;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 4px;
+    }
+    .step-card.is-done .step-badge { background: var(--sage); }
+    .step-card.is-current .step-badge { background: var(--champ); }
+    .step-goal {
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: #F8FAF9;
+      border-left: 3px solid var(--sage);
+      padding: 7px 10px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 10px;
+    }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 11px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      margin-bottom: 7px;
+      background: #FCFEFD;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chk-item.checked {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+    }
+    .chk-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--sage);
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .chk-body { flex: 1; min-width: 0; }
+    .chk-title {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    .chk-item.checked .chk-title { text-decoration: line-through; opacity: 0.8; }
+    .chk-desc {
+      font-size: 0.81rem;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.48;
+    }
+    .must-tag {
+      display: inline-block;
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 99px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    .step-tip {
+      margin-top: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--champ-soft);
+      border: 1px dashed var(--champ-border);
+      font-size: 0.81rem;
+      color: #5E461F;
+    }
+    .case-note-box {
+      width: 100%;
+      min-height: 70px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ink-dark);
+      resize: vertical;
+      margin-top: 6px;
+    }
+    .case-note-box:focus { outline: none; border-color: var(--sage); }
+
+    @media (max-width: 540px) {
+      .stepper-row { grid-template-columns: repeat(3, 1fr); }
+    }
+
     .toast {
       position: fixed; bottom: calc(74px + var(--safe-bot)); left: 50%;
       transform: translateX(-50%) translateY(90px);
@@ -417,7 +706,7 @@
       <div class="mark">PS</div>
       <div>
         <h1>คู่มือ Pepsi Passing Skill</h1>
-        <p>12 แกน · 15 ฉาก Roleplay · Workshop ซ้อมพูด</p>
+        <p>12 แกน · 15 ฉาก · Workshop · Checklist ปั้น 1 คน</p>
       </div>
     </div>
     <div class="controls-row">
@@ -440,6 +729,7 @@
   <button class="nav-pill" data-sec="system" onclick="showSec('system')">⚡ 3. แกน STP &amp; ระบบ</button>
   <button class="nav-pill" data-sec="roleplay" onclick="showSec('roleplay')">🎭 4. Roleplay 15 ฉาก</button>
   <button class="nav-pill" data-sec="workshop" onclick="showSec('workshop')">🎤 5. Workshop ซ้อมพูด</button>
+  <button class="nav-pill" data-sec="checklist" onclick="showSec('checklist')">🧭 6. Checklist ปั้น 1 คน</button>
 </nav>
 
 <main class="container">
@@ -450,6 +740,10 @@
       <span class="eyebrow">COMPLETE LOOK · ภาพหน้ากล่องจิ๊กซอว์</span>
       <h2>แผนภาพเส้นเรื่องทั้งหมดของการสร้างธุรกิจ (Pepsi Diamond Map)</h2>
       <p>พี่ซี่ย้ำว่าต้องเห็น <b>“ภาพหน้ากล่องทั้งหมด”</b> ก่อนลงรายละเอียด เพื่อไม่ให้ฟุ้งซ่านจากการเก็บความรู้เป็นชิ้นๆ และรู้ว่าทุกขั้นตอนที่ทำอยู่กำลังทำ <b>“เพื่ออะไร”</b></p>
+      <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sage" onclick="showSec('checklist')">🧭 เปิด Checklist เส้นทางปั้น Human Asset 1 คน →</button>
+        <button class="btn btn-champ" onclick="showSec('workshop')">🎤 เข้าห้อง Workshop ซ้อมพูด →</button>
+      </div>
     </div>
 
     <div class="flow-stack">
@@ -639,15 +933,56 @@
     </div>
   </section>
 
+  <!-- ================= SEC 6: HUMAN ASSET ROADMAP CHECKLIST ================= -->
+  <section id="sec-checklist" class="section-panel">
+    <div class="hero">
+      <span class="eyebrow">HUMAN ASSET ROADMAP · เส้นทางปั้นผู้นำ 1 คน (STEP 0 → STEP 5)</span>
+      <h2>Checklist เส้นทางสร้าง Human Asset 1 คน ตามสูตรเป๊ปซี่</h2>
+      <p>เช็กให้รู้ทันทีว่าคนหนึ่งคนที่กำลังดูแลอยู่ <b>ตอนนี้อยู่ Step ไหน (0–5)</b> · มีจุดไหนระหว่างทางที่ <b>ยังทำไม่เสร็จหรือข้ามไป</b> เพื่อไม่หลงทางและไม่ปล่อยให้คนหลุดมือกลางทางค่ะ</p>
+    </div>
+
+    <!-- CASE SELECTOR (100% LOCAL-ONLY IN USER'S OWN PHONE) -->
+    <div class="case-bar">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <b style="font-size:0.9rem; color:var(--ink);">👤 เลือกเคสที่กำลังติดตาม (บันทึกแยกเป็นรายคนได้)</b>
+        <button class="btn" onclick="deleteActiveCase()" style="font-size:0.75rem; padding:4px 9px;">🗑️ ลบเคสนี้</button>
+      </div>
+      <div id="caseChips" class="case-chips"></div>
+      <div class="case-add-row">
+        <input id="newCaseName" class="case-input" type="text" placeholder="พิมพ์ชื่อเล่น/รหัสเคสใหม่ เช่น คุณ ก. · เคสสุขภาพ 1" maxlength="36" />
+        <select id="newCaseRoute" class="route-select" aria-label="สายเริ่มต้น">
+          <option value="health">สายสุขภาพ (เริ่มจากสินค้า)</option>
+          <option value="biz">สายธุรกิจ (เริ่มจาก STP)</option>
+        </select>
+        <button class="btn btn-sage" onclick="addCase()">+ เพิ่มเคส</button>
+      </div>
+      <div class="privacy-note">🔒 <span>ข้อมูลชื่อเคสและติ๊กถูกทั้งหมดเก็บเฉพาะในมือถือเครื่องนี้เท่านั้น (Local-Only) ไม่ส่งขึ้นเซิร์ฟเวอร์ใดๆ</span></div>
+    </div>
+
+    <!-- LIVE STATUS & GAP FINDER BANNER -->
+    <div id="statusBanner" class="status-banner"></div>
+
+    <!-- STEP-BY-STEP CHECKLIST CARDS (STEP 0 -> STEP 5) -->
+    <div id="journeySteps"></div>
+
+    <!-- CASE NOTE CARD -->
+    <div class="pillar-card">
+      <h3 class="pillar-title" style="margin-bottom:4px;">📝 บันทึกนัดครั้งถัดไป / จุดสังเกตเฉพาะเคสนี้</h3>
+      <div style="font-size:0.8rem; color:var(--muted);">จดเก็บไว้ในเครื่อง เช่น นัดเจอครั้งที่ 2 วันไหน · เขาชอบ/ติดขัดจุดไหน · เป้าหมาย (R) ของเขาคืออะไร</div>
+      <textarea id="caseNoteBox" class="case-note-box" placeholder="พิมพ์บันทึกสั้นๆ ของเคสนี้ (บันทึกอัตโนมัติในเครื่อง)..." oninput="saveCaseNote(this.value)"></textarea>
+    </div>
+  </section>
+
 </main>
 
 <!-- MOBILE BOTTOM TAB BAR (Android & iPhone) -->
 <nav class="bottom-nav" aria-label="เมนูหลักมือถือ">
   <button class="b-tab active" data-sec="map" onclick="showSec('map')"><span class="ico">🗺️</span><span>แผนภาพ</span></button>
   <button class="b-tab" data-sec="mindset" onclick="showSec('mindset')"><span class="ico">🧠</span><span>Mindset</span></button>
-  <button class="b-tab" data-sec="system" onclick="showSec('system')"><span class="ico">⚡</span><span>STP/ระบบ</span></button>
-  <button class="b-tab" data-sec="roleplay" onclick="showSec('roleplay')"><span class="ico">🎭</span><span>Roleplay</span></button>
-  <button class="b-tab" data-sec="workshop" onclick="showSec('workshop')"><span class="ico">🎤</span><span>Workshop</span></button>
+  <button class="b-tab" data-sec="system" onclick="showSec('system')"><span class="ico">⚡</span><span>ระบบ</span></button>
+  <button class="b-tab" data-sec="roleplay" onclick="showSec('roleplay')"><span class="ico">🎭</span><span>บทพูด</span></button>
+  <button class="b-tab" data-sec="workshop" onclick="showSec('workshop')"><span class="ico">🎤</span><span>ซ้อมพูด</span></button>
+  <button class="b-tab" data-sec="checklist" onclick="showSec('checklist')"><span class="ico">🧭</span><span>เช็กลิสต์</span></button>
 </nav>
 
 <div id="toast" class="toast"></div>
@@ -1060,16 +1395,366 @@ function showToast(msg) {
   window._tt = setTimeout(() => t.classList.remove('show'), 2300);
 }
 
+/* ================= HUMAN ASSET JOURNEY CHECKLIST (STEP 0 -> STEP 5) ================= */
+const JOURNEY_STEPS = [
+  {
+    step: 0,
+    short: 'โทรนัด',
+    badge: 'Step 0 · ก่อนเจอ & โทรทำนัด',
+    title: 'ตั้งฐานใจ · เปิดบทสนทนา · ล็อกวันนัดหมาย',
+    goal: 'วางตำแหน่งให้ “น้ำหนักมาที่เรา” ไม่ดูยัดเยียดขาย และล็อกนัดที่มีคำว่า “เพื่อ” ชัดเจน',
+    tip: '🗣️ คีย์เวิร์ดพี่ซี่: “ไม่ใช่ Charity แต่คือธุรกิจที่สร้างรายได้จากการช่วยเหลือชีวิตผู้คน — ได้ทั้งมูลค่าและคุณค่า”',
+    items: [
+      { id: 's0_1', must: true, title: 'ตั้งคำว่า “เพื่อ” ในใจก่อนโทรทัก', desc: 'ชัดในใจว่าโทรไปเพื่อช่วยเหลือให้เขามีสุขภาพหรือทางเลือกชีวิตที่ดีขึ้น ไม่ใช่ไปขอร้องหรือยัดเยียดขาย' },
+      { id: 's0_2', must: true, title: 'วางตำแหน่งให้ “น้ำหนักมาที่เรา” (ไม่เกรงใจผิดที่)', desc: 'น้ำเสียงอบอุ่น มั่นคง ให้เกียรติเวลาทั้งสองฝ่าย เปิดด้วยธีม Do business by saving lives (มูลค่า + คุณค่า)' },
+      { id: 's0_3', must: false, title: 'เช็กบริบทและความสนใจคร่าวๆ (สุขภาพ / เงิน / เวลา)', desc: 'ประเมินว่าจะเริ่มจากสายสุขภาพ (Share the Product) หรือสายธุรกิจ (Show the Plan) · เคส High Potential นัด 1:1 กลุ่มทั่วไปจัดกลุ่มย่อย 4–5 คนได้' },
+      { id: 's0_4', must: true, title: 'ล็อกวัน เวลา สถานที่ และเหตุผลที่จะเจอกันชัดเจน', desc: 'ระบุระยะเวลาชัดเจน (เช่น ขอเวลาคุยกันสบายๆ 30–45 นาที) เพื่อไม่ให้เป็นการนัดลอยๆ' },
+      { id: 's0_5', must: false, title: 'เตรียมอุปกรณ์พร้อมลดคอขวดหน้างาน', desc: 'มือถือเปิด Google & PDR.net ได้ · One-Page STP · กระบอกน้ำ/สินค้าตัวอย่าง · คลิป Third-Party 1–2 คลิป' }
+    ]
+  },
+  {
+    step: 1,
+    short: 'เจอครั้ง 1',
+    badge: 'Step 1 · การพูดคุยครั้งแรก (Meeting 1 · First STP)',
+    title: 'เปิดใจ Form HD · STP (Problem–Solution–Opportunity) · ปิดก้าวแรก',
+    goal: 'เป้าหมายคือ Create Possibility (ทำให้เห็นความเป็นไปได้จนอยากเริ่ม) ไม่ใช่สอนจนรู้ 100% — และห้ามปล่อยกลับบ้านมือเปล่า!',
+    tip: '🗣️ คีย์เวิร์ดพี่ซี่: “รู้ 10 เลือกพูด 3/5/7 · ให้ Google และ PDR.net พูดแทนเรา · เห็นสัญญาณบวกให้หยุดเล่าแล้วเคลื่อนทันที”',
+    items: [
+      { id: 's1_1', must: true, title: 'เปิดใจด้วย Form HD ฟังเพื่อเข้าใจ (จมูกโด่งชี้ที่จมูก)', desc: 'จับให้ได้ว่าเขาสนใจเรื่องไหนมากที่สุด แล้วพูดเฉพาะเรื่องที่ตรงจุด (รู้ 10 พูด 3, 5 หรือ 7)' },
+      { id: 's1_2', must: true, title: 'Problem: ให้ Google พูดแทนเรา (ลดคอขวด 3 ชั้น)', desc: 'ชวนเขาเปิดมือถือตัวเองเสิร์ชขนาดตลาด 4 โรคหลัก (ไขมัน ความดัน น้ำตาล น้ำหนัก) ลดบทบาทครูและสร้างความเชื่อถือทันที' },
+      { id: 's1_3', must: true, title: 'Solution: 5 ลำดับ + “แทรก” + 3 No + PDR.net', desc: 'ขยี้เรื่องฮอร์โมนและพฤติกรรม วางสินค้า “แทรก” ด้วย 3 No (ไม่แทนมื้อ ไม่คำนวณ ไม่บังคับคุม) แล้วให้เขาเสิร์ช PDR.net (ไม่เคลมรักษาโรค/ไม่แทนยาหมอ)' },
+      { id: 's1_4', must: false, title: 'Opportunity (ตามจังหวะพร้อม): อ่าน “หนังสือหน้าเดียวกัน” + Compare With', desc: 'Shift Mindset จาก Expense → Invest โดยเทียบกับอาชีพเขา (Net Profit / คาเฟ่ผงมัทฉะ / 20 วัน vs 4 วัน) + ย้ำ Double-Locked Loyalty' },
+      { id: 's1_5', must: true, title: 'เห็นสัญญาณบวกให้ปิดก้าวแรกทันที (6 การเคลื่อน)', desc: 'เริ่มลองทาน 3 วันให้ติด / เซตเริ่มต้น / สมัคร Affiliate 250 บาท — หากบอกว่า “ขอศึกษาก่อน” ให้เช็กจุดติด (ข้อมูล vs งบ) แล้วลดขนาดก้าวแรก' },
+      { id: 's1_6', must: true, title: 'ล็อกนัดเช็ก 24–72 ชม. / นัดเจอครั้งที่ 2 ก่อนแยกย้าย', desc: 'กฎเหล็ก: ห้ามคุยให้ตื่นเต้นแล้วปล่อยกลับบ้านไปเฉยๆ ต้องมีนัดครั้งต่อไปติดมือกลับมาเสมอ!' }
+    ]
+  },
+  {
+    step: 2,
+    short: 'เจอครั้ง 2',
+    badge: 'Step 2 · 72 ชม. ทองคำ & เจอครั้งที่ 2 (Activate 1 + Info)',
+    title: 'สร้างความรักสินค้า (ใช้→ชอบ→รัก) · เก็บมุม 3 ระดับ · อัปเกรด Vision ขั้น Info',
+    goal: 'ดูแลให้ทานถูกจังหวะจนเห็นผลจริง (กล่อง 2+ = Passive) และอัปเกรด Vision ขั้น Info จบใน 5 นาทีตรงนั้นเลย',
+    tip: '🗣️ คีย์เวิร์ดพี่ซี่: “เช็กให้เขากิน ตอบปัญหาให้ได้ เก็บหลักฐานบวกให้เก่งๆ · 1–2–3 (Info) แกนนำต้องพูดเองให้จบใน 5 นาที”',
+    items: [
+      { id: 's2_1', must: true, title: 'เช็ก 24–72 ชม. แรก ครบ 4 จุด + เช็กแอคชันจริงก่อนเสมอ', desc: 'เช็ก Sequence (ลำดับเวลา) · Feeling · แฮปปี้ไหม · ไม่หิว — ดูว่าเขย่าและดื่มก่อนอาหารจริงไหม (ป้องกันวางทิ้งบนโต๊ะ)' },
+      { id: 's2_2', must: false, title: 'ตอบข้อสงสัยช่วงปรับตัวให้ขาด (และไม่ฝืนลูกค้า)', desc: 'ถ้าติดรสชาติ/ทานยากให้สอนวิธีเขย่าให้เข้าจังหวะ หรือเปลี่ยนตัวที่เหมาะกับไลฟ์สไตล์เขาอย่างมืออาชีพ' },
+      { id: 's2_3', must: true, title: 'เก็บหลักฐานบวก & เก็บมุมครบ 3 ระดับ Before & After', desc: 'Level 1: Feeling (สดชื่น/อิ่มนาน) → Level 2: Physical (สัดส่วน/เสื้อผ้า) → Level 3: ผลเลือด (ตามความสมัครใจ)' },
+      { id: 's2_4', must: false, title: 'คัดแยกกลุ่มให้ชัด: Eat / Sale / Build', desc: 'อ่านอุณหภูมิให้ชัดว่าคนนี้ยังอยู่ขั้นกินดูแลตัวเอง (Eat) อยากกินฟรี/แนะนำเพื่อน (Sale) หรือพร้อมสร้างระบบ (Build)' },
+      { id: 's2_5', must: true, title: 'อัปเกรด Vision ขั้น Info เองจบใน 5 นาทีตรงนั้นเลย', desc: 'ให้เขาเลือกฟัง 1 ใน 3 (เงิน · เวลา · สุขภาพ) ชี้ภาพ “กินเป็นรายรับ” + ครบทุกแท่ง + โครงสร้าง 10 คน 3 เจน' },
+      { id: 's2_6', must: true, title: 'ล็อกนัดเจอครั้งที่ 3 เพื่อพาเข้าสู่ขั้น Experience', desc: 'นัดหมายเข้าฟังระบบ / งานฟังก์ชัน / เจออัพไลน์ (LOS) พร้อมบอกชัดว่า “มาเพื่ออะไร”' }
+    ]
+  },
+  {
+    step: 3,
+    short: 'เจอครั้ง 3',
+    badge: 'Step 3 · เจอครั้งที่ 3 (Activate 3 · Experience)',
+    title: 'อัปเกรด Vision ขั้น Experience · พาเจอระบบจริง · ทาบระนาบ Mindset',
+    goal: 'ให้เห็นภาพหน้ากล่องจิ๊กซอว์ (Complete Look) จากบรรยากาศและชีวิตจริง จนเกิดความอยากสร้าง Human Asset ด้วยตัวเอง',
+    tip: '🗣️ คีย์เวิร์ดพี่ซี่: “อัปเกรด Vision ตลอดทาง · ใช้ R+ คู่ R- (Sliding Doors) เปิดไฟต้มน้ำให้เดือด”',
+    items: [
+      { id: 's3_1', must: true, title: 'พาเข้าสู่ขั้น Experience (ระบบ · ฟังก์ชัน · อัพไลน์ LOS)', desc: 'ให้เห็นบรรยากาศทีมและชีวิตจริงนอกออฟฟิศ (Global Company) ไม่ใช่ฟังจากปากเราคนเดียว' },
+      { id: 's3_2', must: false, title: 'ใช้ Third-Party (คลิปชีวิตจริง) ขยี้ภาพความเป็นไปได้', desc: 'เปิดคลิปนักธุรกิจ/นักลงทุน/อินฟลูเอนเซอร์ที่ตรงบริบทเขา เพื่อเพิ่มน้ำหนักตอน Compare With' },
+      { id: 's3_3', must: true, title: 'คุย R+ คู่ R- เชิงสร้างสรรค์ (Sliding Doors & เกษียณไร้รอยต่อ)', desc: 'เทียบภาพอนาคตที่อยากได้ (R+) กับความเสี่ยงหากไม่สร้างกระเป๋าที่สอง (R-) เพื่อให้เขาตัดสินใจจบ' },
+      { id: 's3_4', must: false, title: 'ทาบระนาบแก่นธุรกิจ: Active for Passive + งานเลี้ยงชีวิต vs งานสร้างชีวิต', desc: 'ให้เก็ตว่ากล่องที่ 1 = Active · กล่องที่ 2+ = Passive และ Double-Locked Loyalty สร้างยอดธรรมชาติยังไง' },
+      { id: 's3_5', must: true, title: 'เช็กสัญญาณพร้อมขยับเป็น Build & ล็อกนัดครั้งที่ 4 (วางแผนจริงจัง)', desc: 'ถามความรู้สึกหลังเจอ Experience หากใจเปิดแล้วให้นัดรอบวางแผนและเรียก Commitment ทันที' }
+    ]
+  },
+  {
+    step: 4,
+    short: 'เจอครั้ง 4',
+    badge: 'Step 4 · เจอครั้งที่ 4 (Commitment & Game Plan)',
+    title: 'เรียก Commitment · ล็อกตารางทำงาน · ตกลง Make It Happen',
+    goal: 'คัดกรองคนเอาจริงแบบ “จริงจังแต่ไม่เครียด” วางโครงสร้างงานทั้งเดือน และเริ่มเดินเกมทันที',
+    tip: '🗣️ คีย์เวิร์ดพี่ซี่: “ฝั่งเอาจริง vs ฝั่งไม่เอาจริง · ต้มน้ำต้องเลือกไฟให้ถูก · เรียกเป้าแล้วต้องลงไป Make It Happen”',
+    items: [
+      { id: 's4_1', must: true, title: 'เรียก Commitment แบบ “จริงจังแต่ไม่เครียด” + คำถามเลือกฝั่ง', desc: 'ให้เกียรติเวลาทั้งสองฝ่าย ถามให้ชัดว่าวันนี้เลือกอยู่ “ฝั่งเอาจริง” หรือยัง — เพื่อลงทุนเวลาอย่างคุ้มค่า' },
+      { id: 's4_2', must: false, title: 'ตั้งเป้าหมายร่วมกัน & แยก 4 แหล่งงานชัด', desc: 'แยกแผน: ① งานส่วนตัว ② ลูกค้าเดิม ③ ลูกค้าใหม่ ④ โครงสร้างทีม (ไม่ปนกันจนสับสน)' },
+      { id: 's4_3', must: true, title: 'ล็อกตารางลงมือทำทั้งเดือน + 3-Day Timeline (Gamification)', desc: 'กำหนดวันลงสนามชัดเจน เลือกจังหวะต้มน้ำ (อุ่น/เปิดไฟแรง) และทำตารางเป้าหมายให้สนุกเหมือนแผนที่ชัยชนะ' },
+      { id: 's4_4', must: false, title: 'ปูทาง 3 ช่องทาง Back to Basic + กฎปริมาณ', desc: 'เลือก 1–2 ช่องทางที่ฟิต (ทักคนรู้จัก / บูธประจำสัปดาห์ Two-Track / ไลฟ์สไตล์โพสต์) ยึดกฎ “พันคือมาตรฐาน หมื่นคือของแถม”' },
+      { id: 's4_5', must: true, title: 'ตกลง Make It Happen ร่วมกัน + ปรับภาษาในหัว', desc: 'ผู้นำยืนยันว่าจะลงไปช่วยทำให้เกิดขึ้นจริงเพื่อรักษาเครดิต และปรับภาษาในหัวใหม่ว่า “เรื่องนี้ฉันเรียนรู้ได้เร็ว”' }
+    ]
+  },
+  {
+    step: 5,
+    short: 'ปั้นส่งต่อ',
+    badge: 'Step 5 · ส่งต่อทักษะจนทำเองได้ (3 ทับ 2 จบใน 7 วัน → Human Asset)',
+    title: 'I Do → We Do → You Do · Self-Rating · ส่งต่อรุ่นถัดไป',
+    goal: 'เปลี่ยนผู้เริ่มต้นให้เป็น “Human Asset เต็มตัว” ที่พูด STP เองได้ ดูแลลูกค้าซื้อซ้ำเองได้ และปั้นคนต่อเองได้โดยไม่ต้องพึ่งเรา',
+    tip: '🗣️ คีย์เวิร์ดพี่ซี่: “การสอนคือเป้าหมาย ผลลัพธ์คือของแถม · ปิดวงด้วย 3 คำถาม · ห้ามดับไฟเองตอนปลายเดือน”',
+    items: [
+      { id: 's5_1', must: true, title: 'ซ้อมพูดระดับเข้าปาก (Repeat After Me) ด้วย One-Page STP', desc: 'เดินครบ 4 ขั้น (Understand → Repeat After Me → Practice → Apply) ให้เขาถือ Google/PDR.net พูดแทนตัวเองได้' },
+      { id: 's5_2', must: true, title: 'เดินวงจร “3 ทับ 2” จบใน 7 วัน (เก็บ 5–10 เคสแรก)', desc: 'I Do (ทำให้ดู 1–2 เคส) → We Do (ทำด้วยกัน) → You Do (ให้เขาทำเองโดยเราช่วยเสริมกำลังใจ)' },
+      { id: 's5_3', must: false, title: 'ใช้ Self-Rating 1–5 ดาวทุกเคส (Improve Mindset · Accurate)', desc: 'ไม่มีคำว่า Something Wrong ให้คะแนนดาวและปรับจูนความแม่นยำทีละจุดทุกครั้งหลังจบเคส' },
+      { id: 's5_4', must: true, title: 'ปิดทุกวงคุยด้วย 3 คำถามบังคับ', desc: '① ทำอะไรต่อ? ② เริ่มเมื่อไหร่? ③ ใครช่วยโค้ชและติดตาม? — ห้ามแยกย้ายก่อนตอบครบทั้ง 3 ข้อ' },
+      { id: 's5_5', must: true, title: 'เชื่อมครบ 4 หุ้นส่วน · รักษาแรงเหวี่ยงปลายเดือน · ตามซื้อซ้ำ 30–60–90 วัน', desc: 'เชื่อมบริษัท/ระบบ/ทีม/ตัวเรา · ห้ามดับไฟเองปลายเดือน (ส่ง Momentum ข้ามต้นเดือนหน้า) · วางระบบดูแลลูกค้าซื้อซ้ำจนเกิด Leverage' }
+    ]
+  }
+];
+
+const CL_STORAGE_KEY = 'pepsi_human_asset_cases_v1';
+let clState = { activeId: 'demo', cases: [] };
+
+function escHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function loadChecklistState() {
+  try {
+    const raw = localStorage.getItem(CL_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.cases) && parsed.cases.length) {
+        clState = parsed;
+        if (!clState.cases.some(c => c.id === clState.activeId)) {
+          clState.activeId = clState.cases[0].id;
+        }
+        return;
+      }
+    }
+  } catch {}
+  clState = {
+    activeId: 'demo',
+    cases: [{ id: 'demo', name: 'เคสตัวอย่าง (ลองติ๊กได้)', route: 'health', checks: {}, note: '' }]
+  };
+}
+
+function saveChecklistState() {
+  try { localStorage.setItem(CL_STORAGE_KEY, JSON.stringify(clState)); } catch {}
+}
+
+function getActiveCase() {
+  return clState.cases.find(c => c.id === clState.activeId) || clState.cases[0];
+}
+
+function addCase() {
+  const inp = document.getElementById('newCaseName');
+  const name = (inp.value || '').trim();
+  if (!name) {
+    showToast('กรุณาพิมพ์ชื่อเล่นหรือรหัสเคสก่อนกดเพิ่มค่ะ');
+    inp.focus();
+    return;
+  }
+  const route = document.getElementById('newCaseRoute').value || 'health';
+  const id = 'c_' + Date.now();
+  clState.cases.push({ id, name, route, checks: {}, note: '' });
+  clState.activeId = id;
+  inp.value = '';
+  saveChecklistState();
+  renderChecklist();
+  showToast('✓ เพิ่มเคส "' + name + '" เรียบร้อยแล้วค่ะ');
+}
+
+function selectCase(id) {
+  clState.activeId = id;
+  saveChecklistState();
+  renderChecklist();
+}
+
+function deleteActiveCase() {
+  if (clState.cases.length <= 1) {
+    resetActiveCase();
+    return;
+  }
+  const cur = getActiveCase();
+  if (!confirm('ลบเคส "' + cur.name + '" ออกจากเครื่องนี้ใช่ไหมคะ?')) return;
+  clState.cases = clState.cases.filter(c => c.id !== cur.id);
+  clState.activeId = clState.cases[0].id;
+  saveChecklistState();
+  renderChecklist();
+  showToast('ลบเคสเรียบร้อยแล้วค่ะ');
+}
+
+function resetActiveCase() {
+  const cur = getActiveCase();
+  if (!confirm('ล้างเครื่องหมายติ๊กถูกทั้งหมดของ "' + cur.name + '" ใช่ไหมคะ?')) return;
+  cur.checks = {};
+  cur.note = '';
+  saveChecklistState();
+  renderChecklist();
+  showToast('ล้างเช็กลิสต์ของเคสนี้แล้วค่ะ');
+}
+
+function toggleJourneyItem(itemId, checked) {
+  const cur = getActiveCase();
+  cur.checks[itemId] = !!checked;
+  saveChecklistState();
+  renderChecklist();
+}
+
+function saveCaseNote(val) {
+  const cur = getActiveCase();
+  cur.note = val;
+  saveChecklistState();
+}
+
+function jumpToStep(stepNum) {
+  const el = document.getElementById('jstep-' + stepNum);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function analyzeCase(c) {
+  let total = 0, done = 0;
+  let currentStep = -1;
+  const stepStats = JOURNEY_STEPS.map(st => {
+    const stTotal = st.items.length;
+    const stDone = st.items.filter(it => c.checks[it.id]).length;
+    total += stTotal;
+    done += stDone;
+    if (currentStep === -1 && stDone < stTotal) currentStep = st.step;
+    return { step: st.step, short: st.short, title: st.title, badge: st.badge, total: stTotal, done: stDone, isDone: stDone === stTotal };
+  });
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const isComplete = currentStep === -1;
+  const activeStep = isComplete ? 5 : currentStep;
+
+  // Gap Finder: unchecked MUST items in activeStep (and any earlier skipped ones)
+  const gaps = [];
+  JOURNEY_STEPS.forEach(st => {
+    if (st.step <= activeStep) {
+      st.items.forEach(it => {
+        if (!c.checks[it.id] && (it.must || st.step < activeStep)) {
+          gaps.push({ step: st.step, must: it.must, title: it.title });
+        }
+      });
+    }
+  });
+  return { total, done, pct, isComplete, activeStep, stepStats, gaps };
+}
+
+function copyCaseSummary() {
+  const cur = getActiveCase();
+  const st = analyzeCase(cur);
+  const routeTxt = cur.route === 'biz' ? 'สายธุรกิจ (STP→สินค้า→Vision)' : 'สายสุขภาพ (สินค้า→STP→Vision)';
+  const curObj = JOURNEY_STEPS[st.activeStep];
+  const gapLines = st.gaps.length
+    ? st.gaps.slice(0, 5).map(g => `- [Step ${g.step}${g.must ? ' · ห้ามพลาด' : ''}] ${g.title}`).join('\n')
+    : '- ไม่มีจุดห้ามพลาดตกหล่นใน Step ปัจจุบันค่ะ';
+  const summary =
+`🧭 สรุปเส้นทางปั้น Human Asset · ${cur.name}
+• แนวทางเริ่มต้น: ${routeTxt}
+• สถานะปัจจุบัน: ${st.isComplete ? 'ครบทุกด่าน (Step 0–5) พร้อมส่งต่อแล้ว!' : curObj.badge}
+• ความคืบหน้ารวม: ${st.done}/${st.total} ข้อ (${st.pct}%)
+• จุดที่ยังทำไม่เสร็จ / ต้องเก็บต่อ:
+${gapLines}${cur.note ? '\n• บันทึกเพิ่มเติม: ' + cur.note.trim() : ''}`;
+  copyString(summary);
+}
+
+function renderChecklist() {
+  const cur = getActiveCase();
+  const st = analyzeCase(cur);
+
+  // 1. Case Chips
+  document.getElementById('caseChips').innerHTML = clState.cases.map(c => {
+    const info = analyzeCase(c);
+    const lbl = info.isComplete ? '✓ ครบ' : `Step ${info.activeStep}`;
+    return `<button class="case-chip ${c.id === cur.id ? 'active' : ''}" onclick="selectCase('${c.id}')">
+      <span>${escHtml(c.name)}</span>
+      <span style="opacity:0.8; font-size:0.74rem;">(${lbl} · ${info.pct}%)</span>
+    </button>`;
+  }).join('');
+
+  // 2. Status Banner + Stepper + Gap Finder
+  const activeObj = JOURNEY_STEPS[st.activeStep];
+  const routeBadge = cur.route === 'biz'
+    ? '⚡ เส้นทางสายธุรกิจ: เริ่ม STP (Activate 2) → ใช้สินค้า (Activate 1) → อัปเกรด Vision (Activate 3)'
+    : '🌿 เส้นทางสายสุขภาพ: เริ่มสินค้า (Activate 1) → คุย STP (Activate 2) → อัปเกรด Vision (Activate 3)';
+
+  const stepperHtml = st.stepStats.map(s => {
+    const cls = s.isDone ? 'done' : (s.step === st.activeStep && !st.isComplete ? 'current' : '');
+    const icon = s.isDone ? '✅' : (s.step === st.activeStep && !st.isComplete ? '📍' : '○');
+    return `<button class="step-dot ${cls}" onclick="jumpToStep(${s.step})">
+      <span class="sd-num">${icon} Step ${s.step}</span>
+      <span class="sd-sub">${s.short} (${s.done}/${s.total})</span>
+    </button>`;
+  }).join('');
+
+  let gapHtml = '';
+  if (st.isComplete) {
+    gapHtml = `<div class="gap-box all-good">
+      <h4>🏆 ยินดีด้วยค่ะ! เคส "${escHtml(cur.name)}" เดินครบทุกด่าน (Step 0 → Step 5) แล้ว</h4>
+      <div>ไม่มีจุดตกหล่น พร้อมเป็น Human Asset เต็มตัวและส่งต่อรุ่นถัดไปได้เลยค่ะ</div>
+    </div>`;
+  } else if (st.gaps.length) {
+    gapHtml = `<div class="gap-box">
+      <h4>🚨 จุดที่ยังทำไม่เสร็จ / ห้ามข้ามใน Step ${st.activeStep} (${st.gaps.length} จุด):</h4>
+      <ul>${st.gaps.slice(0, 6).map(g => `<li><b>Step ${g.step}:</b> ${g.must ? '<span class="must-tag">ห้ามพลาด</span>' : ''}${escHtml(g.title)}</li>`).join('')}</ul>
+    </div>`;
+  } else {
+    gapHtml = `<div class="gap-box all-good">
+      <h4>✨ จุดห้ามพลาดของ Step ${st.activeStep} ครบแล้ว!</h4>
+      <div>เก็บข้อเสริมที่เหลืออีกเล็กน้อยก็พร้อมขยับไป Step ถัดไปได้เลยค่ะ</div>
+    </div>`;
+  }
+
+  document.getElementById('statusBanner').innerHTML = `
+    <div class="status-top">
+      <div>
+        <span class="status-now-tag">${st.isComplete ? '🏆 ครบทุกขั้นตอนแล้ว' : '📍 ตอนนี้อยู่ที่ ' + activeObj.badge}</span>
+        <h3 class="status-now-title">${escHtml(cur.name)} — ${st.isComplete ? 'Human Asset เต็มตัว พร้อมส่งต่อ' : activeObj.title}</h3>
+        <div style="font-size:0.78rem; color:var(--sage); font-weight:600; margin-top:3px;">${routeBadge}</div>
+      </div>
+      <div class="pct-pill">${st.done}/${st.total} ข้อ (${st.pct}%)</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" style="width:${st.pct}%;"></div></div>
+    <div class="stepper-row">${stepperHtml}</div>
+    ${gapHtml}
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-sage" onclick="copyCaseSummary()">📋 คัดลอกสรุปเคส (ปรึกษาโค้ช)</button>
+      <button class="btn" onclick="resetActiveCase()">↺ ล้างติ๊กเคสนี้</button>
+    </div>
+  `;
+
+  // 3. Step Cards
+  document.getElementById('journeySteps').innerHTML = JOURNEY_STEPS.map(stepObj => {
+    const info = st.stepStats[stepObj.step];
+    const isCur = !st.isComplete && stepObj.step === st.activeStep;
+    const cardCls = info.isDone ? 'is-done' : (isCur ? 'is-current' : '');
+    const pillTxt = info.isDone ? `✅ ครบ ${info.done}/${info.total}` : `${info.done}/${info.total} ข้อ`;
+
+    const itemsHtml = stepObj.items.map(it => {
+      const checked = !!cur.checks[it.id];
+      return `<label class="chk-item ${checked ? 'checked' : ''}">
+        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleJourneyItem('${it.id}', this.checked)" />
+        <div class="chk-body">
+          <div class="chk-title">${it.must ? '<span class="must-tag">ห้ามพลาด</span>' : ''}${it.title}</div>
+          <div class="chk-desc">${it.desc}</div>
+        </div>
+      </label>`;
+    }).join('');
+
+    return `<div id="jstep-${stepObj.step}" class="step-card ${cardCls}">
+      <div class="step-head">
+        <div>
+          <span class="step-badge">${stepObj.badge}</span>
+          <h3 class="pillar-title">${stepObj.title}</h3>
+        </div>
+        <span class="pillar-badge">${pillTxt}</span>
+      </div>
+      <div class="step-goal"><b>🎯 เป้าหมายด่านนี้:</b> ${stepObj.goal}</div>
+      <div>${itemsHtml}</div>
+      <div class="step-tip">${stepObj.tip}</div>
+    </div>`;
+  }).join('');
+
+  // 4. Case Note
+  const noteEl = document.getElementById('caseNoteBox');
+  if (noteEl && noteEl.value !== (cur.note || '')) {
+    noteEl.value = cur.note || '';
+  }
+}
+
 /* Init */
 try {
   const savedFs = localStorage.getItem('pepsi_manual_fs');
   if (savedFs) setFontSize(savedFs);
 } catch {}
+loadChecklistState();
 renderPillars(PILLARS_MINDSET, 'mindsetList');
 renderPillars(PILLARS_SYSTEM, 'systemList');
 renderCats();
 renderRoleplays();
 renderDrill();
+renderChecklist();
 </script>
 </body>
 </html>
