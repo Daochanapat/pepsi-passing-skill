@@ -842,6 +842,46 @@
       cursor: pointer;
     }
 
+    /* 6 Core Mindset Card */
+    .six-mindset-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F3F8F6 100%);
+      border: 1.5px solid var(--sage-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .six-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 640px) {
+      .six-grid { grid-template-columns: 1fr; }
+    }
+    .six-item {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sage);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .six-item-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .six-item-en {
+      color: var(--sage);
+      letter-spacing: 0.02em;
+    }
+    .six-item-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
     .toast {
       position: fixed; bottom: calc(74px + var(--safe-bot)); left: 50%;
       transform: translateX(-50%) translateY(90px);
@@ -1003,10 +1043,45 @@
   <!-- ================= SEC 2: MINDSET (PILLARS 1-4) ================= -->
   <section id="sec-mindset" class="section-panel">
     <div class="hero">
-      <span class="eyebrow">แกนที่ 1 – 4 · ตัวตนและ MINDSET ของพี่ซี่</span>
+      <span class="eyebrow">6 แนวการคิด &amp; แกนที่ 1 – 4 · ตัวตนและ MINDSET ของพี่ซี่</span>
       <h2>พี่ซี่คิดยังไง · สอนเรื่องนี้เพราะอะไร · ใช้ตอนไหน?</h2>
-      <p>รวมตัวตนและกรอบคิดที่เป็นรากแก้วของพี่ซี่ (Work Smart · เกลียดภาระผูกพัน · Extreme Ownership · Copy ให้เข้าเส้นก่อน Adapt)</p>
+      <p>รวม <b>6 แนวการคิดหลัก</b> ก่อนลงสนาม และกรอบคิดรากแก้วของพี่ซี่ (Work Smart · เกลียดภาระผูกพัน · Extreme Ownership · Copy ให้เข้าเส้นก่อน Adapt)</p>
     </div>
+
+    <!-- 6 CORE MINDSET PRINCIPLES -->
+    <div class="six-mindset-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <h3 class="pillar-title" style="margin:0;">🧭 6 แนวการคิดหลัก (ตั้งฐานใจก่อนออกสนามทุกครั้ง)</h3>
+        <span class="pillar-badge">6 Core Mindsets</span>
+      </div>
+      <div class="six-grid">
+        <div class="six-item">
+          <div class="six-item-title">1. <span class="six-item-en">JUST OFFER</span> · แค่ให้</div>
+          <div class="six-item-desc">หน้าที่ของเราคือยื่นสิ่งดีๆ และโอกาสให้ด้วยความปรารถนาดี ห้ามคิดแทนคนฟัง</div>
+        </div>
+        <div class="six-item">
+          <div class="six-item-title">2. <span class="six-item-en">SCHOOL BUS</span> · รถโรงเรียน</div>
+          <div class="six-item-desc">เราวิ่งตรงเวลาและจอดรับคนที่พร้อมขึ้นรถ วันนี้เขายังไม่ขึ้นไม่เป็นไร ค่อยเจอกันรอบหน้าเมื่อจังหวะชีวิตเขาพร้อม</div>
+        </div>
+        <div class="six-item">
+          <div class="six-item-title">3. <span class="six-item-en">STAT</span> · สถิติ</div>
+          <div class="six-item-desc">ธุรกิจเดินบนหลักสถิติและปริมาณ ไม่ยึดติดตัวบุคคล จึงไม่ท้อเมื่อบางคนยังปฏิเสธ</div>
+        </div>
+        <div class="six-item">
+          <div class="six-item-title">4. <span class="six-item-en">ABUNDANCE MODE</span> · เหลือเฟือ</div>
+          <div class="six-item-desc">โลกนี้ยังมีผู้คนอีกมากมายที่มองหาสุขภาพและทางเลือกชีวิตที่ดีกว่า ไม่ขาดแคลน ไม่กลัวคนหมด</div>
+        </div>
+        <div class="six-item">
+          <div class="six-item-title">5. <span class="six-item-en">CAUSE IN THE MATTER</span> · เขาไม่เอาเขาไม่ได้</div>
+          <div class="six-item-desc">เราคือผู้ถือของดีและโอกาสอยู่ในมือ (น้ำหนักมาที่เรา) ถ้าเขายังไม่รับ เขาแค่ยังไม่ได้รับประโยชน์นั้น ไม่ใช่เราสูญเสีย</div>
+        </div>
+        <div class="six-item">
+          <div class="six-item-title">6. <span class="six-item-en">COLLECT SOMETHING RIGHT</span> · เก็บหลักฐานบวก</div>
+          <div class="six-item-desc">ตั้งใจเก็บหลักฐานความสำเร็จและเรื่องดีๆ ตลอดทาง ทั้งในตัวเองและผลลัพธ์ลูกค้า เพื่อเติมไฟและความมั่นใจ</div>
+        </div>
+      </div>
+    </div>
+
     <div id="mindsetList"></div>
   </section>
 
@@ -1594,9 +1669,9 @@ const JOURNEY_STEPS = [
     badge: 'Step 0 · ก่อนเจอ & โทรทำนัด',
     title: 'ตั้งฐานใจ · เปิดบทสนทนา · ล็อกวันนัดหมาย',
     goal: 'วางตำแหน่งให้ “น้ำหนักมาที่เรา” ไม่ดูยัดเยียดขาย และล็อกนัดที่มีคำว่า “เพื่อ” ชัดเจน',
-    tip: '🗣️ คีย์เวิร์ดพี่ซี่: “ไม่ใช่ Charity แต่คือธุรกิจที่สร้างรายได้จากการช่วยเหลือชีวิตผู้คน — ได้ทั้งมูลค่าและคุณค่า”',
+    tip: '🧭 6 แนวการคิดก่อนโทร: Just Offer (แค่ให้) · Stat (สถิติ) · Cause in the Matter (เขาไม่เอาเขาไม่ได้) · School Bus (รถโรงเรียน) · Abundance Mode (เหลือเฟือ) · Collect Something Right (เก็บหลักฐานบวก)',
     items: [
-      { id: 's0_1', must: true, title: 'ตั้งคำว่า “เพื่อ” ในใจก่อนโทรทัก', desc: 'ชัดในใจว่าโทรไปเพื่อช่วยเหลือให้เขามีสุขภาพหรือทางเลือกชีวิตที่ดีขึ้น ไม่ใช่ไปขอร้องหรือยัดเยียดขาย' },
+      { id: 's0_1', must: true, title: 'ตั้งฐานใจด้วย 6 แนวการคิด + คำว่า “เพื่อ” ก่อนโทรทัก', desc: 'Just Offer (แค่ให้) · Stat (สถิติ) · Cause in the Matter (เขาไม่เอาเขาไม่ได้) · School Bus (รถโรงเรียน) · Abundance Mode (เหลือเฟือ) · Collect Something Right (เก็บหลักฐานบวก)' },
       { id: 's0_2', must: true, title: 'วางตำแหน่งให้ “น้ำหนักมาที่เรา” (Just Offer & ห้ามคิดแทน)', desc: 'น้ำเสียงอบอุ่น มั่นคง เปิดด้วยธีม Do business by saving lives (มูลค่า + คุณค่า) · หน้าที่เราคือ Just Offer คัดคน Same Interest ถ้ายังไม่ทำก็รอจังหวะใหม่ (School Bus รอบหน้า)' },
       { id: 's0_3', must: false, title: 'เช็กบริบทและความสนใจคร่าวๆ (สุขภาพ / เงิน / เวลา)', desc: 'ประเมินว่าจะเริ่มจากสายสุขภาพ (Share the Product) หรือสายธุรกิจ (Show the Plan) · เคส High Potential นัด 1:1 กลุ่มทั่วไปจัดกลุ่มย่อย 4–5 คนได้' },
       { id: 's0_4', must: true, title: 'ล็อกวัน เวลา สถานที่ และเหตุผลที่จะเจอกันชัดเจน', desc: 'ระบุระยะเวลาชัดเจน (เช่น ขอเวลาคุยกันสบายๆ 30–45 นาที) เพื่อไม่ให้เป็นการนัดลอยๆ' },
