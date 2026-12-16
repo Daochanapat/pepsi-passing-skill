@@ -675,6 +675,173 @@
       .stepper-row { grid-template-columns: repeat(3, 1fr); }
     }
 
+    /* Diamond Map 6-Image Visual Deck + Fullscreen Lightbox */
+    .deck-wrap {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+    .deck-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .deck-header h3 { margin: 0; font-size: 1rem; color: var(--ink); }
+    .overview-card {
+      border: 1.5px solid var(--champ-border);
+      background: linear-gradient(180deg, #FFFDFA 0%, #F7F2E8 100%);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .overview-card:active { transform: scale(0.99); }
+    .overview-img-frame {
+      background: #FFF;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      max-width: 560px;
+      margin: 8px auto 0;
+    }
+    .overview-img-frame img, .zoom-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .zoom-subhead {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--sage);
+      margin: 4px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .zoom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .zoom-grid { grid-template-columns: 1fr; }
+    }
+    .zoom-card {
+      background: #FCFEFD;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .zoom-card:hover { border-color: var(--sage); }
+    .zoom-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .zoom-num {
+      display: inline-block;
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .zoom-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+    .zoom-thumb {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.94);
+      padding: calc(12px + var(--safe-top)) 12px calc(16px + var(--safe-bot));
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .lightbox.open { display: flex; }
+    .lb-top {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: #FFF;
+    }
+    .lb-cap {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #FDE68A;
+    }
+    .lb-close {
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.12);
+      color: #FFF;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lb-stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      margin: 10px 0;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+    }
+    .lb-nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .lb-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.14);
+      color: #FFF;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .toast {
       position: fixed; bottom: calc(74px + var(--safe-bot)); left: 50%;
       transform: translateX(-50%) translateY(90px);
@@ -744,6 +911,30 @@
         <button class="btn btn-sage" onclick="showSec('checklist')">🧭 เปิด Checklist เส้นทางปั้น Human Asset 1 คน →</button>
         <button class="btn btn-champ" onclick="showSec('workshop')">🎤 เข้าห้อง Workshop ซ้อมพูด →</button>
       </div>
+    </div>
+
+    <!-- DIAMOND MAP 6-IMAGE VISUAL DECK (OVERVIEW -> SECTION BREAKDOWNS) -->
+    <div class="deck-wrap">
+      <div class="deck-header">
+        <h3>💎 ชุดภาพ Diamond Map : The Complete Puzzle (6 แผ่นจบ)</h3>
+        <span class="pillar-badge">แตะที่ภาพเพื่อขยายเต็มจอ</span>
+      </div>
+
+      <!-- SLIDE 1: COMPLETE OVERVIEW -->
+      <div class="overview-card" onclick="openLightbox(0)">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="step-badge" style="background:var(--champ); margin:0;">ภาพที่ 1 · ภาพโดยรวมทั้งระบบ (1 หน้าจบ)</span>
+          <span style="font-size:0.78rem; color:#6B5023; font-weight:700;">🔍 แตะเพื่อขยายเต็มจอ</span>
+        </div>
+        <div style="font-weight:700; color:var(--ink); font-size:0.95rem; margin-top:6px;">Diamond Map : Work Plan Framework (Lead → Activate 3 ท่อน → Action Plan 10×3)</div>
+        <div class="overview-img-frame">
+          <img src="images/01-overview.jpg" alt="Diamond Map ภาพโดยรวมทั้งระบบ" loading="eager" />
+        </div>
+      </div>
+
+      <!-- SLIDES 2-6: SECTION-BY-SECTION BREAKDOWNS -->
+      <div class="zoom-subhead">🔎 ขยายทีละส่วนจากภาพโดยรวมด้านบน (เรียงตามลำดับการเล่า 1 → 5)</div>
+      <div id="mapDeckGrid" class="zoom-grid"></div>
     </div>
 
     <div class="flow-stack">
@@ -1406,7 +1597,7 @@ const JOURNEY_STEPS = [
     tip: '🗣️ คีย์เวิร์ดพี่ซี่: “ไม่ใช่ Charity แต่คือธุรกิจที่สร้างรายได้จากการช่วยเหลือชีวิตผู้คน — ได้ทั้งมูลค่าและคุณค่า”',
     items: [
       { id: 's0_1', must: true, title: 'ตั้งคำว่า “เพื่อ” ในใจก่อนโทรทัก', desc: 'ชัดในใจว่าโทรไปเพื่อช่วยเหลือให้เขามีสุขภาพหรือทางเลือกชีวิตที่ดีขึ้น ไม่ใช่ไปขอร้องหรือยัดเยียดขาย' },
-      { id: 's0_2', must: true, title: 'วางตำแหน่งให้ “น้ำหนักมาที่เรา” (ไม่เกรงใจผิดที่)', desc: 'น้ำเสียงอบอุ่น มั่นคง ให้เกียรติเวลาทั้งสองฝ่าย เปิดด้วยธีม Do business by saving lives (มูลค่า + คุณค่า)' },
+      { id: 's0_2', must: true, title: 'วางตำแหน่งให้ “น้ำหนักมาที่เรา” (Just Offer & ห้ามคิดแทน)', desc: 'น้ำเสียงอบอุ่น มั่นคง เปิดด้วยธีม Do business by saving lives (มูลค่า + คุณค่า) · หน้าที่เราคือ Just Offer คัดคน Same Interest ถ้ายังไม่ทำก็รอจังหวะใหม่ (School Bus รอบหน้า)' },
       { id: 's0_3', must: false, title: 'เช็กบริบทและความสนใจคร่าวๆ (สุขภาพ / เงิน / เวลา)', desc: 'ประเมินว่าจะเริ่มจากสายสุขภาพ (Share the Product) หรือสายธุรกิจ (Show the Plan) · เคส High Potential นัด 1:1 กลุ่มทั่วไปจัดกลุ่มย่อย 4–5 คนได้' },
       { id: 's0_4', must: true, title: 'ล็อกวัน เวลา สถานที่ และเหตุผลที่จะเจอกันชัดเจน', desc: 'ระบุระยะเวลาชัดเจน (เช่น ขอเวลาคุยกันสบายๆ 30–45 นาที) เพื่อไม่ให้เป็นการนัดลอยๆ' },
       { id: 's0_5', must: false, title: 'เตรียมอุปกรณ์พร้อมลดคอขวดหน้างาน', desc: 'มือถือเปิด Google & PDR.net ได้ · One-Page STP · กระบอกน้ำ/สินค้าตัวอย่าง · คลิป Third-Party 1–2 คลิป' }
@@ -1437,7 +1628,7 @@ const JOURNEY_STEPS = [
     tip: '🗣️ คีย์เวิร์ดพี่ซี่: “เช็กให้เขากิน ตอบปัญหาให้ได้ เก็บหลักฐานบวกให้เก่งๆ · 1–2–3 (Info) แกนนำต้องพูดเองให้จบใน 5 นาที”',
     items: [
       { id: 's2_1', must: true, title: 'เช็ก 24–72 ชม. แรก ครบ 4 จุด + เช็กแอคชันจริงก่อนเสมอ', desc: 'เช็ก Sequence (ลำดับเวลา) · Feeling · แฮปปี้ไหม · ไม่หิว — ดูว่าเขย่าและดื่มก่อนอาหารจริงไหม (ป้องกันวางทิ้งบนโต๊ะ)' },
-      { id: 's2_2', must: false, title: 'ตอบข้อสงสัยช่วงปรับตัวให้ขาด (และไม่ฝืนลูกค้า)', desc: 'ถ้าติดรสชาติ/ทานยากให้สอนวิธีเขย่าให้เข้าจังหวะ หรือเปลี่ยนตัวที่เหมาะกับไลฟ์สไตล์เขาอย่างมืออาชีพ' },
+      { id: 's2_2', must: false, title: 'ดักบอกอาการล่วงหน้า (เช่น ท้องอืด) & ตอบข้อสงสัยให้ขาด', desc: 'ดักบอกอาการช่วงปรับตัวล่วงหน้าไม่ให้ตกใจ ถ้าติดรสชาติ/ทานยากให้สอนวิธีเขย่าให้เข้าจังหวะ หรือเปลี่ยนตัวที่เหมาะกับไลฟ์สไตล์เขาอย่างมืออาชีพ' },
       { id: 's2_3', must: true, title: 'เก็บหลักฐานบวก & เก็บมุมครบ 3 ระดับ Before & After', desc: 'Level 1: Feeling (สดชื่น/อิ่มนาน) → Level 2: Physical (สัดส่วน/เสื้อผ้า) → Level 3: ผลเลือด (ตามความสมัครใจ)' },
       { id: 's2_4', must: false, title: 'คัดแยกกลุ่มให้ชัด: Eat / Sale / Build', desc: 'อ่านอุณหภูมิให้ชัดว่าคนนี้ยังอยู่ขั้นกินดูแลตัวเอง (Eat) อยากกินฟรี/แนะนำเพื่อน (Sale) หรือพร้อมสร้างระบบ (Build)' },
       { id: 's2_5', must: true, title: 'อัปเกรด Vision ขั้น Info เองจบใน 5 นาทีตรงนั้นเลย', desc: 'ให้เขาเลือกฟัง 1 ใน 3 (เงิน · เวลา · สุขภาพ) ชี้ภาพ “กินเป็นรายรับ” + ครบทุกแท่ง + โครงสร้าง 10 คน 3 เจน' },
@@ -1452,7 +1643,7 @@ const JOURNEY_STEPS = [
     goal: 'ให้เห็นภาพหน้ากล่องจิ๊กซอว์ (Complete Look) จากบรรยากาศและชีวิตจริง จนเกิดความอยากสร้าง Human Asset ด้วยตัวเอง',
     tip: '🗣️ คีย์เวิร์ดพี่ซี่: “อัปเกรด Vision ตลอดทาง · ใช้ R+ คู่ R- (Sliding Doors) เปิดไฟต้มน้ำให้เดือด”',
     items: [
-      { id: 's3_1', must: true, title: 'พาเข้าสู่ขั้น Experience (ระบบ · ฟังก์ชัน · อัพไลน์ LOS)', desc: 'ให้เห็นบรรยากาศทีมและชีวิตจริงนอกออฟฟิศ (Global Company) ไม่ใช่ฟังจากปากเราคนเดียว' },
+      { id: 's3_1', must: true, title: 'พาเข้าสู่ขั้น Experience (ระบบ · ฟังก์ชัน · อัพไลน์ LOS)', desc: 'ข้อมูลทำงานกับสมอง แต่ประสบการณ์ทำงานกับ รูป รส กลิ่น เสียง สัมผัส และอารมณ์ (ทริป 5 ดาว · GLIC · พบอัพไลน์ พี่ซี่ พี่เบล พี่พอล) — ตัวลัดทางความคิด ตัดศูนย์ทิ้ง 20–40 ปี เหลือ 2–4 ปี' },
       { id: 's3_2', must: false, title: 'ใช้ Third-Party (คลิปชีวิตจริง) ขยี้ภาพความเป็นไปได้', desc: 'เปิดคลิปนักธุรกิจ/นักลงทุน/อินฟลูเอนเซอร์ที่ตรงบริบทเขา เพื่อเพิ่มน้ำหนักตอน Compare With' },
       { id: 's3_3', must: true, title: 'คุย R+ คู่ R- เชิงสร้างสรรค์ (Sliding Doors & เกษียณไร้รอยต่อ)', desc: 'เทียบภาพอนาคตที่อยากได้ (R+) กับความเสี่ยงหากไม่สร้างกระเป๋าที่สอง (R-) เพื่อให้เขาตัดสินใจจบ' },
       { id: 's3_4', must: false, title: 'ทาบระนาบแก่นธุรกิจ: Active for Passive + งานเลี้ยงชีวิต vs งานสร้างชีวิต', desc: 'ให้เก็ตว่ากล่องที่ 1 = Active · กล่องที่ 2+ = Passive และ Double-Locked Loyalty สร้างยอดธรรมชาติยังไง' },
@@ -1743,11 +1934,62 @@ function renderChecklist() {
   }
 }
 
+/* ================= DIAMOND MAP 6-IMAGE DECK & LIGHTBOX ================= */
+const MAP_DECK = [
+  { src: 'images/01-overview.jpg', tag: 'ภาพที่ 1 · ภาพโดยรวม', title: 'Diamond Map : ภาพรวมทั้งระบบ (Lead → Activate 3 ท่อน → 10×3)' },
+  { src: 'images/02-complete-puzzle.jpg', tag: 'ขยายส่วนที่ 1 · กรอบวิธีคิด', title: 'The Complete Puzzle — เห็นภาพคอมพลีตก่อนลงมือทำ' },
+  { src: 'images/03-megatrend-landing.jpg', tag: 'ขยายส่วนที่ 2 · ท่อนที่ 1', title: 'Megatrend และการ “Landing” สู่สนามสุขภาพ (Same Interest · Recurring)' },
+  { src: 'images/04-lead-generation.jpg', tag: 'ขยายส่วนที่ 3 · ภาคนำเข้า', title: 'Lead Generation — Just Offer · Online 4 ข้อ · Onsite CSS (Biz Opp)' },
+  { src: 'images/05-activate-3-steps.jpg', tag: 'ขยายส่วนที่ 4 · Activate 3 ท่อน', title: 'ใช้→ชอบ→รัก · STP (Expense→Invest) · Upgrade Core Leader' },
+  { src: 'images/06-structure-10x3.jpg', tag: 'ขยายส่วนที่ 5 · โครงสร้าง 10×3', title: 'Think Global, Act Local — 10 Frontlines × 3 Generations (ความรับผิดชอบจริง ≈ 30 คน)' }
+];
+let lbIdx = 0;
+
+function renderMapDeck() {
+  const el = document.getElementById('mapDeckGrid');
+  if (!el) return;
+  el.innerHTML = MAP_DECK.slice(1).map((item, i) => `
+    <div class="zoom-card" onclick="openLightbox(${i + 1})">
+      <div class="zoom-card-top">
+        <span class="zoom-num">${item.tag}</span>
+        <span style="font-size:0.74rem; color:var(--muted);">🔍 ขยาย</span>
+      </div>
+      <div class="zoom-title">${item.title}</div>
+      <div class="zoom-thumb"><img src="${item.src}" alt="${item.title}" loading="lazy" /></div>
+    </div>
+  `).join('');
+}
+
+function openLightbox(idx) {
+  lbIdx = idx;
+  updateLightbox();
+  document.getElementById('mapLightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('mapLightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function stepLightbox(delta) {
+  lbIdx = (lbIdx + delta + MAP_DECK.length) % MAP_DECK.length;
+  updateLightbox();
+}
+
+function updateLightbox() {
+  const item = MAP_DECK[lbIdx];
+  document.getElementById('lbImg').src = item.src;
+  document.getElementById('lbImg').alt = item.title;
+  document.getElementById('lbCap').textContent = `${lbIdx + 1}/${MAP_DECK.length} · ${item.tag} — ${item.title}`;
+}
+
 /* Init */
 try {
   const savedFs = localStorage.getItem('pepsi_manual_fs');
   if (savedFs) setFontSize(savedFs);
 } catch {}
+renderMapDeck();
 loadChecklistState();
 renderPillars(PILLARS_MINDSET, 'mindsetList');
 renderPillars(PILLARS_SYSTEM, 'systemList');
@@ -1756,5 +1998,18 @@ renderRoleplays();
 renderDrill();
 renderChecklist();
 </script>
+<div id="mapLightbox" class="lightbox" onclick="if(event.target===this) closeLightbox()">
+  <div class="lb-top">
+    <div id="lbCap" class="lb-cap"></div>
+    <button class="lb-close" onclick="closeLightbox()">✕ ปิด</button>
+  </div>
+  <div class="lb-stage" onclick="if(event.target===this) closeLightbox()">
+    <img id="lbImg" src="" alt="" />
+  </div>
+  <div class="lb-nav">
+    <button class="lb-btn" onclick="stepLightbox(-1)">← ภาพก่อนหน้า</button>
+    <button class="lb-btn" onclick="stepLightbox(1)">ภาพถัดไป →</button>
+  </div>
+</div>
 </body>
 </html>
