@@ -1,0 +1,1075 @@
+;bTu<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Passing Skill" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23265E52'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-family='sans-serif' font-size='78' font-weight='700' fill='%23FFFFFF'%3EPS%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23265E52'/%3E%3Ctext x='96' y='122' text-anchor='middle' font-family='sans-serif' font-size='78' font-weight='700' fill='%23FFFFFF'%3EPS%3C/text%3E%3C/svg%3E" />
+  <title>คู่มือ Pepsi Passing Skill ฉบับสมบูรณ์ · โดย พี่ดาว</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F7F5;
+      --paper: #FFFFFF;
+      --ink: #17342E;
+      --ink-dark: #1E293B;
+      --muted: #526661;
+      --sage: #265E52;
+      --sage-soft: #E9F2EE;
+      --sage-border: #C5DCD4;
+      --champ: #9C7C46;
+      --champ-soft: #F7F2E8;
+      --champ-border: #E0D3BC;
+      --border: #DCE5E1;
+      --radius: 16px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bot: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Root font-size scaling for effortless A- / A+ adjustment across the entire app */
+    html { font-size: 16px; }
+    html.fs-sm { font-size: 14.5px; }
+    html.fs-md { font-size: 16px; }
+    html.fs-lg { font-size: 18px; }
+    html.fs-xl { font-size: 20.5px; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink-dark);
+      font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Sukhumvit Set', sans-serif;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      padding-bottom: calc(74px + var(--safe-bot));
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(9px + var(--safe-top)) 14px 9px;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .mark {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--sage); color: #FFF;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px; flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 0.98rem; color: var(--ink); line-height: 1.2; }
+    .brand p { margin: 1px 0 0; font-size: 0.72rem; color: var(--muted); }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .font-sizer {
+      display: inline-flex;
+      align-items: center;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .fs-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fs-btn.active {
+      background: var(--sage);
+      color: #FFF;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--paper); color: var(--ink);
+      padding: 6px 12px; border-radius: 10px;
+      font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-sage { background: var(--sage); border-color: var(--sage); color: #FFF; }
+    .btn-champ { background: var(--champ); border-color: var(--champ); color: #FFF; }
+
+    /* Desktop Top Pill Bar */
+    .nav-bar {
+      max-width: 1040px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-pill.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFF;
+    }
+
+    /* Mobile Bottom Tab Bar (Thumb-friendly Android & iPhone) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 5px 4px calc(5px + var(--safe-bot));
+    }
+    .b-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 2px;
+      cursor: pointer;
+    }
+    .b-tab .ico { font-size: 18px; line-height: 1; }
+    .b-tab.active { color: var(--sage); }
+
+    @media (min-width: 820px) {
+      .bottom-nav { display: none; }
+      body { padding-bottom: 40px; }
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 14px 24px;
+    }
+
+    .section-panel { display: none; }
+    .section-panel.active { display: block; }
+
+    /* Hero */
+    .hero {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--sage);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 12px rgba(23,52,46,0.04);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 700;
+      padding: 2px 10px; border-radius: 99px;
+      background: var(--champ-soft); color: var(--champ);
+      border: 1px solid var(--champ-border);
+      margin-bottom: 7px;
+    }
+    .hero h2 { margin: 0 0 6px; font-size: 1.28rem; color: var(--ink); line-height: 1.32; }
+    .hero p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    /* Flow Map */
+    .flow-stack { display: flex; flex-direction: column; gap: 9px; }
+    .flow-node {
+      background: var(--paper);
+      border: 1.5px solid var(--sage-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .flow-node.gold { background: var(--champ-soft); border-color: var(--champ-border); }
+    .flow-node.dark { background: var(--ink); border-color: var(--ink); color: #FFF; }
+    .flow-step-tag {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 700;
+      padding: 2px 9px; border-radius: 99px;
+      background: var(--sage); color: #FFF; margin-bottom: 5px;
+    }
+    .flow-node.gold .flow-step-tag { background: var(--champ); }
+    .flow-node.dark .flow-step-tag { background: #E6CFA0; color: var(--ink); }
+    .flow-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 4px; }
+    .flow-desc { font-size: 0.88rem; opacity: 0.94; }
+    .flow-arrow { text-align: center; font-size: 1.15rem; font-weight: 700; color: var(--champ); line-height: 1; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .mini-box {
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+
+    /* Cards */
+    .pillar-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 13px;
+      box-shadow: 0 2px 8px rgba(23,52,46,0.03);
+    }
+    .pillar-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .pillar-badge {
+      font-size: 0.74rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 99px;
+      background: var(--sage-soft); color: var(--sage);
+    }
+    .pillar-title { margin: 0; font-size: 1.08rem; color: var(--ink); line-height: 1.32; }
+    .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 10px; }
+    .meta-cell {
+      background: #FCFDFC; border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px 12px; font-size: 0.86rem;
+    }
+    .meta-cell b { display: block; font-size: 0.76rem; color: var(--sage); margin-bottom: 3px; }
+    .kw-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .kw-chip {
+      font-size: 0.76rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 99px;
+      background: var(--champ-soft); border: 1px solid var(--champ-border); color: #7D602E;
+    }
+
+    /* Roleplay Search & Cards */
+    .search-input {
+      width: 100%;
+      border: 1.5px solid var(--sage-border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 16px; /* Prevents iOS auto-zoom */
+      background: var(--paper);
+      outline: none;
+      margin-bottom: 10px;
+      -webkit-appearance: none;
+    }
+    .search-input:focus { border-color: var(--sage); }
+    .cat-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px; }
+    .cat-btn {
+      border: 1px solid var(--border); background: var(--paper); color: var(--muted);
+      padding: 6px 11px; border-radius: 99px;
+      font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .cat-btn.active { background: var(--ink); border-color: var(--ink); color: #FFF; }
+
+    .rp-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--sage);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(23,52,46,0.03);
+    }
+    .rp-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+    .rp-scene { margin: 0; font-size: 1.02rem; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .rp-quote {
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--ink);
+      font-size: 0.94rem;
+      margin: 8px 0;
+      white-space: pre-line;
+    }
+    .rp-why { font-size: 0.86rem; color: var(--muted); margin-top: 6px; }
+    .rp-why b { color: var(--champ); }
+
+    /* ================= WORKSHOP STYLES ================= */
+    .ws-timer-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+      background: var(--ink); color: #FFF;
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
+    }
+    .timer-display {
+      font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums;
+      color: #FDE68A; letter-spacing: 1px;
+    }
+    .ws-step {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      background: #FCFDFC;
+    }
+    .ws-step label {
+      display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
+    }
+    .ws-step input[type="checkbox"] {
+      width: 20px; height: 20px; margin-top: 2px;
+      accent-color: var(--sage); flex-shrink: 0;
+    }
+    .ws-step.checked {
+      background: var(--sage-soft); border-color: var(--sage-border);
+    }
+    .star-row {
+      display: flex; align-items: center; gap: 6px; margin-top: 8px; flex-wrap: wrap;
+    }
+    .star-btn {
+      font-size: 26px; background: none; border: none; cursor: pointer;
+      color: #D1D5DB; padding: 0 2px; line-height: 1;
+    }
+    .star-btn.lit { color: #D97706; }
+
+    /* Interactive Drill Flashcard */
+    .drill-box {
+      background: var(--champ-soft);
+      border: 1.5px solid var(--champ-border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+    .drill-prompt {
+      font-size: 1.05rem; font-weight: 700; color: var(--ink); margin: 6px 0 12px;
+    }
+    .drill-answer {
+      display: none;
+      margin-top: 12px;
+      background: var(--paper);
+      border: 1.5px solid var(--sage);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .drill-answer.show { display: block; }
+
+    .toast {
+      position: fixed; bottom: calc(74px + var(--safe-bot)); left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--ink); color: #FFF;
+      padding: 9px 18px; border-radius: 99px;
+      font-size: 13px; font-weight: 700;
+      transition: transform 0.22s ease;
+      z-index: 120; white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 760px) {
+      .meta-grid, .two-col { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .nav-bar, .bottom-nav, .search-input, .cat-strip, .btn-copy, .ws-timer-bar button { display: none !important; }
+      .section-panel { display: block !important; page-break-after: always; }
+      .section-panel:last-child { page-break-after: auto; }
+      body { background: #FFF; padding-bottom: 0; }
+      .pillar-card, .rp-card, .flow-node { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="mark">PS</div>
+      <div>
+        <h1>คู่มือ Pepsi Passing Skill</h1>
+        <p>12 แกน · 15 ฉาก Roleplay · Workshop ซ้อมพูด</p>
+      </div>
+    </div>
+    <div class="controls-row">
+      <!-- Font Size Controls -->
+      <div class="font-sizer" aria-label="ปรับขนาดตัวอักษร">
+        <button class="fs-btn" data-fs="fs-sm" onclick="setFontSize('fs-sm')">ก-</button>
+        <button class="fs-btn active" data-fs="fs-md" onclick="setFontSize('fs-md')">ปกติ</button>
+        <button class="fs-btn" data-fs="fs-lg" onclick="setFontSize('fs-lg')">ก+</button>
+        <button class="fs-btn" data-fs="fs-xl" onclick="setFontSize('fs-xl')">ใหญ่</button>
+      </div>
+      <button class="btn btn-sage" onclick="window.print()">🖨️ PDF</button>
+    </div>
+  </div>
+</header>
+
+<!-- Top Pill Navigation (Desktop & Scrollable Tablet/Mobile) -->
+<nav class="nav-bar">
+  <button class="nav-pill active" data-sec="map" onclick="showSec('map')">🗺️ 1. แผนภาพเส้นเรื่อง</button>
+  <button class="nav-pill" data-sec="mindset" onclick="showSec('mindset')">🧠 2. Mindset พี่ซี่</button>
+  <button class="nav-pill" data-sec="system" onclick="showSec('system')">⚡ 3. แกน STP &amp; ระบบ</button>
+  <button class="nav-pill" data-sec="roleplay" onclick="showSec('roleplay')">🎭 4. Roleplay 15 ฉาก</button>
+  <button class="nav-pill" data-sec="workshop" onclick="showSec('workshop')">🎤 5. Workshop ซ้อมพูด</button>
+</nav>
+
+<main class="container">
+
+  <!-- ================= SEC 1: COMPLETE LOOK MAP ================= -->
+  <section id="sec-map" class="section-panel active">
+    <div class="hero">
+      <span class="eyebrow">COMPLETE LOOK · ภาพหน้ากล่องจิ๊กซอว์</span>
+      <h2>แผนภาพเส้นเรื่องทั้งหมดของการสร้างธุรกิจ (Pepsi Diamond Map)</h2>
+      <p>พี่ซี่ย้ำว่าต้องเห็น <b>“ภาพหน้ากล่องทั้งหมด”</b> ก่อนลงรายละเอียด เพื่อไม่ให้ฟุ้งซ่านจากการเก็บความรู้เป็นชิ้นๆ และรู้ว่าทุกขั้นตอนที่ทำอยู่กำลังทำ <b>“เพื่ออะไร”</b></p>
+    </div>
+
+    <div class="flow-stack">
+      <div class="flow-node gold">
+        <span class="flow-step-tag">ขั้นที่ 0 · ตั้งฐานใจก่อนลงสนาม (APPLY TO YOURSELF)</span>
+        <div class="flow-title">เห็นภาพหน้ากล่อง · คำว่า “เพื่อ” · น้ำหนักมาที่เรา · 3 แรงจูงใจ</div>
+        <div class="flow-desc">ผ่าตัดความสัมพันธ์ในหัว (Neuroplasticity) — ใช้ <b>Demotivation (R-)</b> ตัดสินใจจบ · ใช้ <b>Intrinsic</b> สนุกเหมือนเล่นเกม · ใช้ <b>Prosocial/Spiritual</b> ออกไปช่วยเหลือคน · ยึด <i>I am the problem. I am the solution.</i></div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node">
+        <span class="flow-step-tag">ขั้นที่ 1 · ภาคนำเข้าที่ทุกคนทำซ้ำได้ (BACK TO BASIC)</span>
+        <div class="flow-title">ยืนพื้น 3 ช่องทางนำเข้า + โฟกัสหา “10 คนที่อยากให้เราช่วย”</div>
+        <div class="flow-desc">① ทักคนรู้จักที่มีตัวตน · ② บูธประจำสัปดาห์ (Two-Track: Walk-in + ร้านข้างเคียง) · ③ ไลฟ์สไตล์โพสต์ช่องส่วนตัว (เลือกแค่ 1–2 ทางที่ฟิต ไม่ทำทุกอย่างเหมือนเป็ด)</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node">
+        <span class="flow-step-tag">ขั้นที่ 2 · 3 กระบวนการ ACTIVATE (สลับลำดับแบบ NON-LINEAR ได้ตามจริตคนฟัง)</span>
+        <div class="flow-title">รักสินค้า → เปิดโอกาส STP (Show the Plan / Share the Product) → อัปเกรด Vision</div>
+        <div class="two-col">
+          <div class="mini-box"><b>🌿 สายสุขภาพ / คอนเทนต์:</b><br/>Activate 1 (ใช้-ชอบ-รัก) → Activate 2 (STP: Share the Product) → Activate 3 (อัปเกรด Vision)</div>
+          <div class="mini-box"><b>💼 สายธุรกิจ / เจ้าของกิจการ:</b><br/>Activate 2 (STP: Show the Plan / Net Profit) → Activate 1 (ใช้สินค้า) → Activate 3 (อัปเกรด Vision)</div>
+        </div>
+        <div class="flow-desc" style="margin-top:8px;">
+          • <b>Activate 1:</b> 3 วันแรกให้ติด · เช็ก 4 จุด · Activate 3 ข้อ (24–72 ชม.) · เก็บมุม 3 ระดับ (Feeling → Physical → ผลเลือด) · ซื้อซ้ำ 30–60–90 วัน<br/>
+          • <b>Activate 2 (STP):</b> Problem (Google พูดแทน) → Solution (5 ลำดับ / แทรก / 3 No / PDR.net) → Opportunity (Compare With / Invest) → ปิด Action ทันทีที่เห็นสัญญาณซื้อ<br/>
+          • <b>Activate 3 (อัปเกรด Vision 2 ขั้น):</b> ขั้น <b>Info</b> (พูดเองจบใน 5 นาที) + ขั้น <b>Experience</b> (พาเจอระบบ/อัพไลน์/บรรยากาศจริง)
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node">
+        <span class="flow-step-tag">ขั้นที่ 3 · แยกคน 3 กลุ่ม &amp; โครงสร้าง 10 คน 3 เจน (10 × 3)</span>
+        <div class="flow-title">แยก Eat · Sale · Build — โฟกัสปั้นผู้นำ 3 ชั้นแรกให้ประณีต</div>
+        <div class="flow-desc"><b>Eat</b> (ลูกค้า Double-Locked Loyalty) · <b>Sale</b> (งานเลี้ยงชีวิต) · <b>Build</b> (งานสร้างชีวิต 10 Frontline ลึก 3 เจน — นับระดับ Director ขึ้นไป เมื่อ 3 ชั้นแข็งแรง ชั้นที่ 4–6 จะเดินต่อเองอัตโนมัติ)</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node">
+        <span class="flow-step-tag">ขั้นที่ 4 · PASSING SKILL &amp; LEVERAGE POWER</span>
+        <div class="flow-title">3 ทับ 2 จบใน 7 วัน · 4 หุ้นส่วน · เรียก Commitment · รักษา Momentum</div>
+        <div class="flow-desc"><b>I Do → We Do → You Do</b> เก็บ 5–10 เคสแรก (การสอนคือเป้าหมาย ผลลัพธ์คือของแถม) · ต้มน้ำเปิดไฟแรง (3-Day Timeline) · <b>Make It Happen</b> รักษาเครดิต · ห้ามดับไฟเองตอนปลายเดือน</div>
+      </div>
+      <div class="flow-arrow">↓</div>
+
+      <div class="flow-node dark">
+        <span class="flow-step-tag">ปลายทาง · ACTIVE FOR PASSIVE → PASSIVE FOR FREEDOM</span>
+        <div class="flow-title">ครบทุกแท่ง สุดทุกแท่ง — เงิน (มูลค่า) · เวลา (อิสรภาพ) · สุขภาพ (คุณค่า)</div>
+        <div class="flow-desc">ธุรกิจรูปแบบ <b>Only</b> (หนึ่งเดียว) ที่ได้รายได้จากการช่วยเหลือชีวิตผู้คน (Do business by saving lives) โดยไม่ต้องเอาสุขภาพและเวลาไปแลก</div>
+      </div>
+    </div>
+
+    <!-- Clean Guardrails Compact Card right below Map -->
+    <div class="pillar-card" style="margin-top:14px; background:var(--champ-soft); border-color:var(--champ-border);">
+      <h3 class="pillar-title" style="margin-bottom:8px;">🛡️ เส้นแดง Clean Guardrails 4 ข้อ (ยึดร่วมกันทุกคน)</h3>
+      <div style="font-size:0.88rem; line-height:1.6;">
+        1. <b>ไม่ขายด้วยความกลัวเกินขอบเขต</b> (ไม่ขู่ไตวาย/ICU) ·
+        2. <b>ไม่เคลมรักษาโรค ไม่เทียบแทนยา และห้ามสั่งหยุดยาประจำตัวของแพทย์เด็ดขาด</b> (เว้นใยอาหารห่างยา 1–2 ชม.) ·
+        3. <b>ไม่การันตีรายได้เกินจริง</b> ·
+        4. <b>เคารพ PDPA</b> (ขออนุญาตเจ้าตัวทุกครั้งก่อนแชร์ผลเลือด/รีวิว)
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SEC 2: MINDSET (PILLARS 1-4) ================= -->
+  <section id="sec-mindset" class="section-panel">
+    <div class="hero">
+      <span class="eyebrow">แกนที่ 1 – 4 · ตัวตนและ MINDSET ของพี่ซี่</span>
+      <h2>พี่ซี่คิดยังไง · สอนเรื่องนี้เพราะอะไร · ใช้ตอนไหน?</h2>
+      <p>รวมตัวตนและกรอบคิดที่เป็นรากแก้วของพี่ซี่ (Work Smart · เกลียดภาระผูกพัน · Extreme Ownership · Copy ให้เข้าเส้นก่อน Adapt)</p>
+    </div>
+    <div id="mindsetList"></div>
+  </section>
+
+  <!-- ================= SEC 3: SYSTEM (PILLARS 5-12) ================= -->
+  <section id="sec-system" class="section-panel">
+    <div class="hero">
+      <span class="eyebrow">แกนที่ 5 – 12 · กลไก STP (Show the Plan / Share the Product) · 3 ACTIVATE · PASSING SKILL</span>
+      <h2>โครงสร้างการทำงานที่ “ง่าย สั้น ได้ผล ลอกเลียนแบบได้”</h2>
+      <p><b>STP มี 2 บริบท:</b> ① <b>Show the Plan</b> (เล่าแผนและโอกาสธุรกิจ) ② <b>Share the Product</b> (แชร์แนวทางดูแลสุขภาพและผลิตภัณฑ์) · ทุกหัวข้อระบุชัดว่า <b>สอนเรื่องอะไร · สอนเพราะอะไร · ใช้สถานการณ์ไหน · Keyword พี่ซี่</b></p>
+    </div>
+    <div id="systemList"></div>
+  </section>
+
+  <!-- ================= SEC 4: 15 ROLEPLAY SCENES ================= -->
+  <section id="sec-roleplay" class="section-panel">
+    <div class="hero">
+      <span class="eyebrow">คลัง ROLEPLAY ภาษาพี่ซี่ · 15 สถานการณ์จริงหน้างาน</span>
+      <h2>เจอสถานการณ์นี้ → พูดแบบพี่ซี่ยังไง · พูดเพื่ออะไร · Keyword อะไร?</h2>
+      <p>พิมพ์ค้นหาสถานการณ์ที่กำลังจะเจอ (เช่น <i>กินสินค้า, ไม่มีเวลา, คลินิก, คาเฟ่, เกษียณ, Commitment</i>) แล้วกดคัดลอกไปซ้อมพูดออกเสียง <b>Repeat After Me</b> ได้ทันที</p>
+    </div>
+
+    <input id="rpSearch" class="search-input" placeholder="🔍 ค้นหาสถานการณ์ เช่น กินสินค้า, 3 No, คลินิก, แพง, ไม่มีเวลา, ปลายเดือน..." oninput="renderRoleplays()" />
+    <div id="rpCats" class="cat-strip"></div>
+    <div id="roleplayList"></div>
+  </section>
+
+  <!-- ================= SEC 5: INTERACTIVE WORKSHOP ================= -->
+  <section id="sec-workshop" class="section-panel">
+    <div class="hero">
+      <span class="eyebrow">🎤 WORKSHOP ซ้อมพูดสื่อสาร · REPEAT AFTER ME</span>
+      <h2>ฐานฝึกปฏิบัติจริงสำหรับพี่ดาวและผู้นำ (ซ้อมจับคู่ 10 นาที + สุ่มฉากฝึกพูด!)</h2>
+      <p>พี่ซี่ย้ำว่า <b>“ฟังอย่างเดียวไม่จบ ต้องฝึกพูดออกเสียงจริง Repeat After Me และเก็บปริมาณ 5–10 เคสจนเข้าปาก เข้าใจ เข้าถึง เข้าเส้น”</b></p>
+    </div>
+
+    <!-- WORKSHOP 1: 10-MINUTE STP PAIR DRILL + TIMER + SELF RATING -->
+    <div class="pillar-card">
+      <div class="pillar-head">
+        <h3 class="pillar-title">🎯 ฐานที่ 1: จับคู่ซ้อม STP 10 นาที (4 จังหวะ + ให้คะแนนดาวตัวเอง)</h3>
+        <span class="pillar-badge">Workshop จับคู่</span>
+      </div>
+      <p style="margin:0 0 10px; font-size:0.88rem; color:var(--muted);">
+        แบ่งคู่เป็น <b>คนเล่า (A)</b> และ <b>คู่สนทนา (B)</b> กดเริ่มจับเวลา 10 นาที แล้วเล่าให้ครบ 4 จังหวะโดยติ๊กเช็กทีละขั้น จากนั้นสลับบทบาทกันค่ะ
+      </p>
+
+      <div class="ws-timer-bar">
+        <div>
+          <div style="font-size:0.75rem; opacity:0.8;">⏱️ นาฬิกาจับเวลาซ้อม STP / อัปเกรด Vision</div>
+          <div id="timerDisplay" class="timer-display">10:00</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-champ" onclick="setTimer(300)">5 นาที</button>
+          <button class="btn btn-champ" onclick="setTimer(600)">10 นาที</button>
+          <button id="btnTimerToggle" class="btn btn-sage" onclick="toggleTimer()">▶ เริ่มจับเวลา</button>
+          <button class="btn" onclick="resetTimer()">↺ รีเซ็ต</button>
+        </div>
+      </div>
+
+      <div id="wsSteps">
+        <div class="ws-step"><label><input type="checkbox" onchange="toggleWsCheck(this)" /><span><b>จังหวะ 1 · Problem (2 นาที):</b> เปิดด้วย <i>“ธุรกิจที่มีรายได้จากการช่วยคนให้สุขภาพดี (มูลค่า + คุณค่า)”</i> แล้วชวนคู่สนทนาเปิดมือถือเสิร์ช Google ดูขนาดตลาด 4 กลุ่มหลัก</span></label></div>
+        <div class="ws-step"><label><input type="checkbox" onchange="toggleWsCheck(this)" /><span><b>จังหวะ 2 · Solution (3 นาที):</b> ไล่ 5 ลำดับขยี้เรื่องฮอร์โมนและพฤติกรรม ใช้คีย์เวิร์ด <b>“แทรก”</b> + <b>3 No</b> (ไม่แทนมื้อ · ไม่คำนวณ · ไม่บังคับคุม) แล้วชวนเปิด <b>PDR.net</b></span></label></div>
+        <div class="ws-step"><label><input type="checkbox" onchange="toggleWsCheck(this)" /><span><b>จังหวะ 3 · Opportunity &amp; Shift Mindset (3 นาที):</b> เปลี่ยน <b>Expense → Invest</b> ด้วย <b>Compare With</b> ที่เชื่อมกับอาชีพเขา + ย้ำ <b>Double-Locked Loyalty</b> + <b>ครบทุกแท่ง (เงิน-เวลา-สุขภาพ)</b></span></label></div>
+        <div class="ws-step"><label><input type="checkbox" onchange="toggleWsCheck(this)" /><span><b>จังหวะ 4 · Action &amp; Recap (2 นาที):</b> อ่านสัญญาณซื้อ → ปิด Action ทันที (เริ่มลองสินค้า 3 วัน / ลิงก์ Affiliate 250 บาท / นัดเข้าฟังก์ชัน) ไม่ปล่อยกลับไปคิดเอง</span></label></div>
+      </div>
+
+      <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+        <div style="font-size:0.86rem; font-weight:700; color:var(--ink);">⭐ ใบประเมินดาวตัวเองหลังซ้อมจบ (Self-Rating แบบพี่ซี่):</div>
+        <div class="star-row">
+          <button class="star-btn" onclick="setStars(1)">★</button>
+          <button class="star-btn" onclick="setStars(2)">★</button>
+          <button class="star-btn" onclick="setStars(3)">★</button>
+          <button class="star-btn" onclick="setStars(4)">★</button>
+          <button class="star-btn" onclick="setStars(5)">★</button>
+          <span id="starLabel" style="font-size:0.84rem; color:var(--muted); margin-left:6px;">แตะเพื่อให้คะแนนตัวเองรอบนี้</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKSHOP 2: INTERACTIVE FLASHCARD DRILL (REPEAT AFTER ME) -->
+    <div class="pillar-card">
+      <div class="pillar-head">
+        <h3 class="pillar-title">🎲 ฐานที่ 2: สุ่มโจทย์หน้างานฝึกพูดออกเสียง (Repeat After Me Drill)</h3>
+        <span class="pillar-badge">ฝึกเดี่ยว / ฝึกกลุ่ม</span>
+      </div>
+      <p style="margin:0 0 8px; font-size:0.88rem; color:var(--muted);">
+        กดปุ่ม <b>“สุ่มโจทย์ใหม่”</b> → ลองพูดโต้ตอบออกเสียงจริงด้วยตัวเองก่อน 30 วินาที → แล้วค่อยกด <b>“ดูเฉลยภาษาพี่ซี่”</b> เพื่อเทียบแกนและซ้อมพูดตามจนเข้าปาก!
+      </p>
+
+      <div class="drill-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span id="drillBadge" class="pillar-badge">โจทย์ฝึกพูด #1</span>
+          <button class="btn btn-champ" onclick="nextDrill()">🎲 สุ่มโจทย์ใหม่</button>
+        </div>
+        <div id="drillPrompt" class="drill-prompt"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnReveal" class="btn btn-sage" onclick="toggleDrillAnswer()">👀 ดูเฉลยภาษาพี่ซี่ + เหตุผล</button>
+          <button class="btn" onclick="copyCurrentDrill()">📋 คัดลอกเฉลย</button>
+        </div>
+        <div id="drillAnswer" class="drill-answer">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--sage); margin-bottom:4px;">🗣️ ภาษาพี่ซี่ (ซ้อมพูดออกเสียงตามนี้):</div>
+          <div id="drillQuote" style="white-space:pre-line; font-size:0.95rem; color:var(--ink); margin-bottom:8px;"></div>
+          <div id="drillWhy" style="font-size:0.84rem; color:var(--muted);"></div>
+          <div id="drillKws" class="kw-strip"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKSHOP 3: 3 CLOSING QUESTIONS -->
+    <div class="pillar-card" style="background:var(--ink); color:#FFF; border-color:var(--ink);">
+      <h3 style="margin:0 0 8px; font-size:1.05rem; color:#FDE68A;">✅ ฐานที่ 3: ปิดวง Workshop ทุกครั้งด้วย 3 คำถามบังคับ (ห้ามแยกย้ายก่อนตอบครบ!)</h3>
+      <ol style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:6px; font-size:0.92rem;">
+        <li><strong>สัปดาห์นี้ฉันจะลงมือทำอะไรต่อ?</strong> <i>(ตั้งเป้าเก็บปริมาณ 5–10 เคสแรกใน 7 วัน)</i></li>
+        <li><strong>จะเริ่มลงมือวันไหน กี่โมง?</strong> <i>(ลงตาราง 7 วันทันที ไม่ปล่อยลอย)</i></li>
+        <li><strong>ใครเป็นคนช่วยโค้ชและติดตาม?</strong> <i>(จับคู่วงจร 3 ทับ 2: I Do → We Do → You Do)</i></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<!-- MOBILE BOTTOM TAB BAR (Android & iPhone) -->
+<nav class="bottom-nav" aria-label="เมนูหลักมือถือ">
+  <button class="b-tab active" data-sec="map" onclick="showSec('map')"><span class="ico">🗺️</span><span>แผนภาพ</span></button>
+  <button class="b-tab" data-sec="mindset" onclick="showSec('mindset')"><span class="ico">🧠</span><span>Mindset</span></button>
+  <button class="b-tab" data-sec="system" onclick="showSec('system')"><span class="ico">⚡</span><span>STP/ระบบ</span></button>
+  <button class="b-tab" data-sec="roleplay" onclick="showSec('roleplay')"><span class="ico">🎭</span><span>Roleplay</span></button>
+  <button class="b-tab" data-sec="workshop" onclick="showSec('workshop')"><span class="ico">🎤</span><span>Workshop</span></button>
+</nav>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const PILLARS_MINDSET = [
+  {
+    num: 'แกนที่ 1',
+    title: 'เห็นภาพหน้ากล่อง (Complete Look) & เลือกเส้นทางที่ฟิต',
+    what: 'ก่อนฝึกเทคนิคย่อย ต้องเข้าใจแผนที่รวมทั้งหมด (Diamond Map) แล้วเลือกเดินแค่ 1–2 ช่องทางที่ถนัดที่สุด ไม่ทำทุกอย่างพร้อมกัน',
+    why: 'คนเก่งหลายคนยิ่งเรียนหลายคลาสยิ่ง “ฟุ้ง” เหมือนต่อจิ๊กซอว์โดยไม่เห็นภาพหน้ากล่อง จนรื้อของเดิมที่ทำได้ดีอยู่แล้วและทำสะเปะสะปะเหมือนเป็ด',
+    when: 'ปูพื้นคนใหม่ · ตอนแกนนำเริ่มสับสน · ตอนมีหลายโปรเจกต์รุมจนพลังกระจาย',
+    quote: '“เครื่องมือทุกอย่างดีหมดแหละ แต่เราทำทุกอย่างบนโลกนี้พร้อมกันไม่ได้ ต้องเห็นภาพหน้ากล่องให้จบก่อน แล้วเลือกแค่ 1–2 อย่างที่ฟิตกับเรา”',
+    kws: ['Complete Look', 'ภาพหน้ากล่องจิ๊กซอว์', 'Same Page', 'ไม่ทำเหมือนเป็ด', 'ถือไม่เกิน 2 โปรเจกต์']
+  },
+  {
+    num: 'แกนที่ 2',
+    title: 'Extreme Ownership & ความใส่ใจจนสุดเส้น (จิตตะ)',
+    what: 'รับผิดชอบ 100% ที่ตัวเอง (I am the problem. I am the solution.) และยึดหลัก “Simple แต่ต้องใส่ใจจนสุดเส้น” ตามหลักฉันทะ วิริยะ จิตตะ วิมังสา',
+    why: 'ความเหนื่อยและเบื่อของผู้นำเกิดจากการหันไปถามคนไม่พร้อมซ้ำๆ และการเข้าใจผิดว่า “งานง่าย” แปลว่าปล่อยผ่านจนลูกค้าหลุดกลางทาง',
+    when: 'ตอนท้อ/เหี่ยวกับทีม · ตอนลูกค้าหลุดเพราะไม่ตามต่อ · ตอนต้องคัดกรอง Ownership ผู้นำ',
+    quote: '“I am the problem. I am the solution. — ถ้าจะหลุด ขอให้หลุดที่เขา อย่าหลุดที่ตัวเรา … และถ้าเรามีสติ เราจะมีสตางค์”',
+    kws: ['Extreme Ownership', 'Simple แต่ใส่ใจสุดเส้น', 'ถ้าจะหลุดขอให้หลุดที่เขา', 'จิตตะ (ความใส่ใจ)', 'จิตแข็ง vs จิตอ่อน']
+  },
+  {
+    num: 'แกนที่ 3',
+    title: 'ผ่าตัดสมองด้วย 3 แรงจูงใจ (Neuroplasticity) & คำว่า “เพื่อ”',
+    what: 'ใช้ Demotivation (R-) ตัดสินใจจบ · ใช้ Intrinsic สนุกเหมือนเล่นเกม/ตารางหมากรุก · ใช้ Prosocial/Spiritual ออกไปช่วยเหลือคน และใส่คำว่า “เพื่อ” กำกับทุก Action',
+    why: 'อุปสรรคส่วนใหญ่อยู่ที่ “ความสัมพันธ์ในหัว” ที่มองว่างานเป็นภาระหนัก หากสอนแต่ A (วิธีทำ) โดยไม่ใส่ R (เพื่ออะไร) ทีมจะทำงานแบบแห้งๆ และไม่อยากขยับตัว',
+    when: 'ตอนกลัวการชวนคน · ตอนรู้สึกเหมือนไปยัดเยียด · ตอนหมดไฟ · ก่อนสอนงานทีมทุกครั้ง',
+    quote: '“หัวใจมันคือคำเดียวคือคำว่า ‘เพื่อ’ — กินเพื่อ ทำเพื่อ ไปเพื่อ เรียนรู้เพื่อ … ถ้าเห็นว่าทำเพื่ออะไร มันจะไม่ใช่ภาระ แต่เป็นเกมท้าทายศักยภาพที่เราออกไปช่วยเหลือคน”',
+    kws: ['คำเดียวคือคำว่า เพื่อ', 'ผ่าตัดสมอง (Neuroplasticity)', 'Demotivation (R-)', 'Intrinsic Motivation', 'Spiritual Value', 'คิด ถูก บวก ใหญ่']
+  },
+  {
+    num: 'แกนที่ 4',
+    title: 'Copy ให้เข้าเส้นก่อน Adapt · ค่าเฉลี่ย 5 คน · แยกงานเลี้ยงชีวิต vs สร้างชีวิต',
+    what: 'ฝึกให้ครบ 4 ระดับ (รู้ → เข้าใจ → เข้าถึง → เข้าเส้น) Copy ทั้งคำพูด น้ำเสียง รอยยิ้มก่อน Adapt · อยู่ใกล้ค่าเฉลี่ย 5 คนสาย Passive · ไม่อนุญาตให้ตัวเองไม่มีรายได้แต่ต้องทุ่ม Put Effort ให้งานสร้างชีวิต',
+    why: 'คนส่วนใหญ่ฟังเข้าใจแล้วรีบ Adapt เองจนเพี้ยนส่งต่อไม่ได้ และบางคนเอาเวลาทั้งหมดจมกับงานขายจุกจิกจนลืมสร้างระบบ Passive',
+    when: 'ตอนซ้อมพูดแล้วลิ้นแข็ง · ตอนลูกทีมดัดแปลงแกนจนหลุด · ตอนจัดสรรเวลา 50:50 ของผู้นำ',
+    quote: '“เลือกอาชีพไหนต้องฝึกให้เป็นเลิศในอาชีพนั้น ฟังอย่างเดียวไม่จบ ต้อง Repeat After Me และ Copy ให้เข้าเส้นก่อนคิดจะ Adapt … และอย่าอยู่ใกล้คนสำเร็จแบบรู้จักกันฟรีๆ”',
+    kws: ['รู้→เข้าใจ→เข้าถึง→เข้าเส้น', 'Copy ก่อน Adapt', 'Implement Accurate', 'กฎค่าเฉลี่ย 5 คน', 'งานเลี้ยงชีวิต vs งานสร้างชีวิต']
+  }
+];
+
+const PILLARS_SYSTEM = [
+  {
+    num: 'แกนที่ 5',
+    title: 'น้ำหนักมาที่เรา (Value First) + เปิดหัว “มูลค่า + คุณค่า”',
+    what: 'วางท่าทีเป็นผู้ส่งมอบเครื่องมือและโอกาส ไม่ใช่ผู้ขอ และเปิดประเด็นด้วยธีม Do business by saving lives (ธุรกิจ = มูลค่า · ช่วยคน = คุณค่า)',
+    why: 'หากเกรงใจผิดที่น้ำหนักจะไปอยู่ที่เขาและดูเหมือนยัดเยียดขาย แต่พอเปิดด้วยช่วยคนให้สุขภาพดี + มีรายได้ กำแพงในใจคนฟังจะเปิดออกทันที',
+    when: 'นาทีแรกของการเปิดบทสนทนากับคนรู้จัก เจ้าของธุรกิจ และผู้มุ่งหวังใหม่',
+    quote: '“ไม่ใช่ Charity แต่เป็นธุรกิจที่สร้างรายได้จากการช่วยเหลือชีวิตผู้คน — ฝั่งธุรกิจได้มูลค่า ฝั่งช่วยคนได้คุณค่า”',
+    kws: ['น้ำหนักมาที่เรา', 'Do business by saving lives', 'มูลค่า + คุณค่า', 'Talking For']
+  },
+  {
+    num: 'แกนที่ 6',
+    title: 'Problem — ให้ Google พูดแทนเรา (ลดคอขวด 3 ชั้น)',
+    what: 'หยุดบรรยายตัวเลขตลาดด้วยปากตัวเอง ชวนคู่สนทนาเปิดมือถือตัวเองเสิร์ช Google ดูขนาดตลาด 4 โรคหลัก (ไขมัน ความดัน น้ำตาล น้ำหนัก)',
+    why: 'ลดบทบาทครูสั่งสอน · ตัดความระแวงเรื่องเครดิตคนพูด · ลดคอขวดให้คนใหม่ที่พูดไม่เก่งเริ่มต้นทำงานได้ทันที',
+    when: 'ท่อนเปิด Problem ของ STP ทุกเคส โดยเฉพาะเคสโปรไฟล์สูงหรือเพิ่งรู้จักกัน',
+    quote: '“อย่าแบกทุกอย่างไว้ที่ปากตัวเอง ให้เขากดเสิร์ช Google ดูด้วยตาตัวเองบนมือถือเขาเอง”',
+    kws: ['Google พูดแทนเรา', 'ลดคอขวด', '4 ตลาดหลัก']
+  },
+  {
+    num: 'แกนที่ 7',
+    title: 'Solution — 5 ลำดับ · คีย์เวิร์ด “แทรก” · 3 No Protocol · PDR.net',
+    what: 'เจาะเฉพาะเรื่องที่เขาสนใจ (Form HD: รู้ 10 พูด 3/5/7) ไล่ 5 ลำดับขยี้เรื่องฮอร์โมน/พฤติกรรม ใช้คำว่า “แทรก” + 3 No Protocol แล้วให้ PDR.net พูดแทน',
+    why: 'แก้ความกลัวว่า “ฉันคุมอาหารไม่ได้” ลดการอวยสินค้าเอง ป้องกันการเคลมผิดกฎหมาย (ไม่แทนยาแพทย์) และทำให้คนฟังรู้สึกว่าง่ายจนทำได้จริง',
+    when: 'ช่วงนำเสนอผลิตภัณฑ์ · เมื่อคนเทียบกับปากกาลดน้ำหนักหรือคอร์สอาหารทดแทนราคาแพง',
+    quote: '“สินค้าเราไม่ได้ไปรักษาโรค แต่เข้าไป ‘แทรก’ ตรงพฤติกรรมด้วยหลัก 3 No (ไม่แทนมื้อ ไม่คำนวณ ไม่บังคับคุม) แล้วให้ PDR.net พูดความน่าเชื่อถือแทนเรา”',
+    kws: ['จมูกโด่งชี้ที่จมูก', 'Form HD', '5 ลำดับ Longevity', 'แทรกตรงพฤติกรรม', '3 No Protocol', 'PDR.net พูดแทน']
+  },
+  {
+    num: 'แกนที่ 8',
+    title: 'Opportunity — อ่าน “หนังสือหน้าเดียวกัน” (Invest) + Compare With + Double Lock',
+    what: 'Shift Mindset จาก Expense → Invest ก่อนเคลื่อนสินค้า ใช้ Compare With เทียบกับอาชีพเขา (Net Profit / หน้าร้าน / คาเฟ่ผงมัทฉะ / 20 วัน vs 4 วัน / คลิปคนดัง) และปิดด้วย 6 การเคลื่อน + Affiliate',
+    why: 'ถ้าเขายังมองว่าเป็น “ค่าใช้จ่าย” พูดยังไงก็แพง แต่เมื่อย้ายมา “หน้าเดียวกัน” ว่าเป็นการลงทุนที่เสี่ยงต่ำกว่าโลกข้างนอกและมี Double Lock เขาจะตัดสินใจได้เอง',
+    when: 'ช่วงคุยโอกาสธุรกิจ · คุยเจ้าของกิจการ/คลินิก · เมื่อลูกค้าบอกว่าแพงหรือขอคิดดูก่อน',
+    quote: '“ยอดขาย 100 ล้านเหลือ 1 ล้าน สู้ 10 ล้านเหลือ 1 ล้านไม่ได้เพราะภาระและ Uncontrolled Factor น้อยกว่า … และที่นี่มี Double Lock คือของดี + ผลประโยชน์ต่างตอบแทน”',
+    kws: ['หนังสือหน้าเดียวกัน', 'Expense → Invest', 'Compare With', 'Net Profit', 'Uncontrolled Factor', 'Double-Locked Loyalty', 'Affiliate 250 บาท']
+  },
+  {
+    num: 'แกนที่ 9',
+    title: 'Activate 1 — สร้างความรักสินค้า (ใช้ → ชอบ → รัก) & เก็บมุม 3 ระดับ',
+    what: 'สร้างความติดใจใน 3 วันแรก เช็ก 4 จุด (Sequence/Feeling/แฮปปี้/ไม่หิว) ทำ Activate 3 ข้อ (24–72 ชม.) เก็บมุม 3 ระดับ (Feeling → Physical → ผลเลือด) และตามซื้อซ้ำ 30–60–90 วัน',
+    why: 'กล่องที่ 1 = Active Income · กล่องที่ 2+ = Passive Income หากไม่เช็กวิธีกินจริง ลูกค้าทานผิดจังหวะก็จะไม่ได้ผลและหลุดมือ',
+    when: 'ทันทีที่ลูกค้าเริ่มทาน · ตอนลูกค้าเจอปัญหาทานยาก/ผิดจังหวะ · ปูทางสู่อัปเกรด Vision',
+    quote: '“เช็กให้เขากิน ตอบปัญหาเขาได้ เก็บหลักฐานบวกให้เก่งๆ — ทำ 3 ข้อนี้ให้สุดเส้น แล้ว Passive จากการซื้อซ้ำจะเกิดขึ้นเอง”',
+    kws: ['ใช้ → ชอบ → รัก', 'Activate 3 ข้อ', 'เก็บหลักฐานบวก', 'เก็บมุม 3 ระดับ', 'เช็กแอคชันก่อน']
+  },
+  {
+    num: 'แกนที่ 10',
+    title: 'Activate 3 — อัปเกรด Vision 2 ขั้น (Info + Experience) & โครงสร้าง 10×3',
+    what: 'แยก Create Possibility ออกจากความเข้าใจลึก อัปเกรดตลอดทางทุกครั้งที่เจอ จบขั้น Info เองใน 5 นาที (ไม่ปล่อยกลับบ้านเฉยๆ) บนภาพ 10 คน 3 เจน แล้วส่งต่อขั้น Experience เจอบรรยากาศจริง',
+    why: 'แก้คอขวดที่ต้องรออัพไลน์พูดแทน และหยุดวงจร “คุยให้ตื่นเต้นแล้วปล่อยกลับบ้านจนไฟมอด”',
+    when: 'เมื่อลูกค้าเริ่มชอบสินค้า · ตอนขยายภาพใหญ่ให้คนมีศักยภาพขยับจาก Eat/Sale เป็น Build',
+    quote: '“1–2–3 (Info) แกนนำต้องพูดเองให้ได้จบใน 5 นาที แล้วพาลงมือทำทันที ส่วนขั้น Experience ค่อยพามาเจอระบบและบรรยากาศจริง”',
+    kws: ['อัปเกรด Vision ตลอดทาง', 'Info + Experience', '10 คน 3 เจน', 'Only (หนึ่งเดียว)', 'One-Page STP']
+  },
+  {
+    num: 'แกนที่ 11',
+    title: 'แยก Eat / Sale / Build · 3 ทับ 2 จบใน 7 วัน · ต้มน้ำเปิดไฟแรง',
+    what: 'แยกวิธีดูแลคน 3 กลุ่ม · ส่งต่อทักษะ I Do → We Do → You Do จบใน 7 วัน (5–10 เคสแรก + Self-Rating) · เร่งปฏิกิริยาด้วย 3-Day Timeline และ Gamification',
+    why: '“การสอนคือเป้าหมาย ผลลัพธ์คือของแถม” (อิงบน Stat) ช่วยให้คนใหม่ไม่เหงา มีความมั่นใจเร็ว และเกิด Leverage แทนที่อัพไลน์จะทำให้ตลอด',
+    when: 'ทันทีที่มีคนก้าวเข้าสู่กลุ่ม Build · ตอนประกบปั้นแกนนำ 7 วันแรก',
+    quote: '“เหมือนต้มน้ำ ถ้าเปิดไฟอ่อนน้ำก็เดือดช้า บางคนต้องอุ่น บางคนต้องเปิดไฟแรง แต่บางคนเดือดมาด้วยตัวเองแล้ว”',
+    kws: ['Eat / Sale / Build', '3 ทับ 2 ใน 7 วัน', 'การสอนคือเป้าหมาย ผลลัพธ์คือของแถม', 'ต้มน้ำต้องเปิดไฟแรง', '4 หุ้นส่วน', 'Bird’s-Eye View']
+  },
+  {
+    num: 'แกนที่ 12',
+    title: 'ศิลปะเรียก Commitment · Make It Happen · ห้ามตก “หลุมพรางปลายเดือน”',
+    what: 'เรียก Commitment แบบ “จริงจังแต่ไม่เครียด” (ให้เกียรติเวลา + คำถามเลือกฝั่ง) ล็อกตารางทั้งเดือน ทำ Make It Happen รักษาเครดิต และสู้จนวันสุดท้ายของเดือนไม่ดับไฟเอง',
+    why: 'วงจรเปิดไฟกลางเดือนแล้วดับไฟปลายเดือนทำให้ย่ำอยู่กับที่ แรงทุ่มเทปลายเดือนจะเหวี่ยงเป็น Momentum ข้ามไปเก็บผลตั้งแต่ต้นเดือนหน้าทันที',
+    when: 'วางเป้าต้นเดือน · ช่วงปลายเดือนที่ทีมเริ่มท้อ · คัดกรองแกนนำที่จะทุ่มเวลาปั้น',
+    quote: '“ห้ามดับไฟเองตอนปลายเดือนนะ รักษาแรงเหวี่ยง Momentum ไว้จนวินาทีสุดท้าย … และเรียกเป้าแล้วต้องลงไปช่วย Make It Happen เพื่อรักษาเครดิต”',
+    kws: ['จริงจังแต่ไม่เครียด', 'ฝั่งเอาจริง vs ไม่เอาจริง', 'Make It Happen', 'หลุมพรางปลายเดือน', 'Momentum', '3 คำถามปิดวง']
+  }
+];
+
+const ROLEPLAYS = [
+  {
+    id: 1, cat: 'ลูกค้า/สินค้า',
+    prompt: 'ลูกค้าเพิ่งสนใจสินค้า เราอยากให้เขาเริ่มต้นกินต่อเนื่อง 3 วันแรกแบบไม่วางทิ้งบนโต๊ะ จะพูดเปิดยังไง?',
+    scene: '1. อยากให้คนเริ่มต้นกินสินค้า (3 วันแรก + เก็บหลักฐานบวก)',
+    quote: '“พี่มีกระบอกน้ำไหมคะ? เดี๋ยวกรอกใส่กระบอกลองทานต่อเนื่องสัก 3 วันเลยค่ะ เอาให้ติดเลย แล้วลองสังเกตตัวเองดูนะคะว่าวันไหนรู้สึกกินข้าวช้าลง อิ่มง่ายขึ้น หรือตอนบ่ายสดชื่นขึ้นบ้าง เดี๋ยวอีก 2–3 วันหนูทักมาเช็กวิธีกินและฟังอัปเดตผลนะคะ”',
+    why: 'ป้องกันของวางทิ้งบนโต๊ะ สร้างความติดใจภายใน 3 วันแรก และเปิดช่องล่วงหน้าสำหรับการ “เก็บมุม / เก็บหลักฐานบวก” (Activate 1)',
+    kws: ['3 วันให้ติด', 'เก็บหลักฐานบวก', 'เก็บมุม 3 ระดับ']
+  },
+  {
+    id: 2, cat: 'ลูกค้า/สินค้า',
+    prompt: 'ลูกค้าพูดว่า “พี่เคยเข้าคอร์สลดน้ำหนัก 4–5 หมื่น ต้องกินอาหารทดแทน ถ่ายรูปส่งทุกมื้อ พี่ทำไม่ไหวหรอก” จะตอบยังไง?',
+    scene: '2. ลูกค้ากลัวคุมอาหาร / กลัวอด / เทียบราคาคอร์สข้างนอก',
+    quote: '“โปรแกรมดูแลรูปร่างข้างนอก 3 เดือนส่วนใหญ่ 4–5 หมื่นบาท ต้องกินอาหารทดแทน ถ่ายรูปส่งทุกมื้อ แล้วก็คำนวณแคลอรี่จนเครียดใช่ไหมคะ แต่ของเราใช้หลัก 3 No เลยค่ะ — No Replacement Meal, No Calculate, No Control ไม่แทนมื้อ ไม่คำนวณ ไม่บังคับคุม เพราะช่วงแรกฮอร์โมนยังสวิง การฝืนคุมมันไม่ยั่งยืน เราแค่ตื่นมาดื่มมาเต้คุมหิว แล้วก่อนอาหารกินไฟเบอร์ให้อิ่มนาน พอผลิตภัณฑ์ช่วยปรับฮอร์โมนให้นิ่ง เดี๋ยวพี่จะเลือกกินดีขึ้นได้เองโดยธรรมชาติแบบสบายใจเลยค่ะ”',
+    why: 'ปลดล็อกความกลัวว่า “ฉันคุมอาหารไม่ได้หรอก” และชี้ความเหนือกว่าแบบ OWC vs OQC ทั้งด้านความง่ายและงบประมาณ',
+    kws: ['3 No Protocol', 'OWC vs OQC', 'เล่าให้มัน Nothing']
+  },
+  {
+    id: 3, cat: 'ลูกค้า/สินค้า',
+    prompt: 'ลูกค้าทักมาบ่นว่า “ไฟเบอร์มันหนืดจัง ทานยาก พี่ทานหลังอาหารไปแล้วไม่ค่อยเห็นผลเลย” จะตอบและดูแลยังไง?',
+    scene: '3. ลูกค้าทานผิดวิธี / บ่นว่าไฟเบอร์หนืดทานยาก',
+    quote: '“ไม่เป็นไรเลยค่ะพี่ ปกติตัวนี้ต้องเขย่าแล้วดื่มก่อนอาหารทันทีนะคะ เดี๋ยวหนูทำให้ดูวิธีกินแบบเขย่าให้เข้าจังหวะก่อน บางเคสพอเขย่าแบบนี้กินง่ายขึ้นเลยค่ะ … แต่ถ้าลองแล้วยังไม่ถูกจริตจริงๆ ไม่ต้องฝืนเลยนะคะ สินค้าเรามีตั้งหลายตัว เดี๋ยวหนูเลือกตัวที่เหมาะกับไลฟ์สไตล์พี่ให้แทนค่ะ”',
+    why: 'เช็กแอคชันก่อน เก็บทุกมุมอย่างมืออาชีพ ไม่โทษลูกค้า และรักษาความสัมพันธ์ระยะยาวโดยไม่ฝืนยัดเยียด',
+    kws: ['เช็กแอคชันก่อน', 'เก็บทุกมุม', 'ไม่ฝืนลูกค้า']
+  },
+  {
+    id: 4, cat: 'เปิดใจ/STP',
+    prompt: 'เจอคนรู้จักที่สนใจสุขภาพและมองหาโอกาสเพิ่ม จะเปิดบทสนทนาธุรกิจยังไงให้ละมุน ไม่ดูยัดเยียดขายตรง?',
+    scene: '4. เปิดบทสนทนาธุรกิจแบบละมุน มีจิตวิญญาณ ไม่ดูขายตรง',
+    quote: '“ถ้าวันนี้เราทำธุรกิจ แล้วธุรกิจนี้มันทำให้พี่ช่วยเหลือคนให้มีสุขภาพดีขึ้นด้วย แล้วมีรายได้ด้วย — ฝั่งธุรกิจเราก็ได้ ‘มูลค่า’ ฝั่งช่วยคนเราก็ได้ ‘คุณค่า’ พี่ว่างานที่ได้ทั้งมูลค่าและคุณค่าไปพร้อมๆ กันแบบนี้ดีไหมคะ? คือธุรกิจบางอย่างเคยเวิร์คในอดีตแต่อาจไม่เวิร์คในอนาคต แต่เรื่องสุขภาพเวิร์คยาวๆ แน่นอนค่ะ”',
+    why: 'ตัดภาพจำการยัดเยียดขาย ปรับบรรยากาศให้น่าฟัง อบอุ่น และชี้เทรนด์อนาคต (Do business by saving lives)',
+    kws: ['Do business by saving lives', 'มูลค่า + คุณค่า', 'ไม่ใช่ Charity']
+  },
+  {
+    id: 5, cat: 'เปิดใจ/STP',
+    prompt: 'คู่สนทนาโปรไฟล์สูง นั่งเงียบสงสัยว่า “ทำไมฉันต้องเชื่อสินค้านี้ด้วย?” จะพูดยังไงให้ข้อมูลกลางพูดแทนเรา?',
+    scene: '5. อธิบายปัญหาและทางออกสุขภาพ (ให้ Google & PDR.net พูดแทน)',
+    quote: '“พี่ลองหยิบมือถือเสิร์ช Google ดูเล่นๆ สิคะว่าตลาดเรื่องไขมัน ความดัน น้ำตาล น้ำหนักตอนนี้มันใหญ่แค่ไหน … จริงๆ ทุกคนรู้หมดว่าต้องกินดีนอนดี แต่ทำไม่ได้เพราะติดตรง ‘อุปสรรคจากไลฟ์สไตล์และฮอร์โมน’ สินค้าเราไม่ได้ไปรักษาโรคหรือแทนยาคุณหมอนะคะ แต่เข้าไป ‘แทรก’ ตรงพฤติกรรมช่วยคุมหิวให้อิ่มนานเป็นธรรมชาติ พี่ลองพิมพ์คำว่า pdr.net ใน Google หรือ AI บนมือถือพี่ดูเลยค่ะ ข้อมูลอ้างอิงทางการแพทย์ระดับสากลจะพูดแทนเราเองเลย”',
+    why: 'ลดบทบาทครู ลดความระแวง และลดคอขวดให้ทีมใหม่ส่งต่อได้ทันทีโดยปล่อยให้ข้อมูลกลางเป็นคนยืนยัน',
+    kws: ['Google พูดแทน', '5 ลำดับ Longevity', 'แทรกตรงพฤติกรรม', 'PDR.net']
+  },
+  {
+    id: 6, cat: 'อัปเกรด Vision',
+    prompt: 'ลูกค้าทานสินค้าแล้วชอบ เห็นผลจริง อยาก “อัปเกรด Vision” ตรงนั้นเลยให้จบใน 5 นาที ไม่ปล่อยกลับบ้านเฉยๆ พูดยังไง?',
+    scene: '6. ลูกค้าทานแล้วชอบ อยาก “อัปเกรด Vision” จบใน 5 นาที',
+    quote: '“เห็นพี่ทานแล้วชอบและได้ผลดีแบบนี้ ผลลัพธ์ของพี่เปลี่ยนได้ทั้ง 3 ระดับ (ความรู้สึก · ร่างกาย · ผลเลือด) ถ้าสมมติเรากินดูแลตัวเองไปด้วย แล้วเปลี่ยนให้เป็น ‘กินเป็นรายรับ’ กลับมาด้วย พี่อยากฟังมุมไหนมากที่สุดระหว่าง เงิน · เวลา · หรือสุขภาพ คะ? เดี๋ยวหนูเล่าแบบสั้นๆ ไม่เกิน 5 นาทีว่าความเหนียวแน่นของสินค้าดีบวกผลประโยชน์ต่างตอบแทน มันสร้าง Passive Income ที่ไม่มีความเครียด และได้ครบทุกแท่งยังไงค่ะ”',
+    why: 'จับจังหวะตอนลูกค้ากำลังอิน ให้เขาเลือกหัวข้อเองเพื่อลดแรงต้าน แล้วเชื่อมภาพใหญ่ทันทีไม่ให้ไฟมอดตอนกลับบ้าน',
+    kws: ['กินเป็นรายรับ', 'ครบทุกแท่ง สุดทุกแท่ง', 'อัปเกรดตลอดทาง', 'Passive ไม่เครียด']
+  },
+  {
+    id: 7, cat: 'อัปเกรด Vision',
+    prompt: 'ลูกค้าสายสุขภาพกินแล้วดีมาก แต่ยังไม่พร้อมคุยเรื่องทำธุรกิจโต้งๆ จะชวนต่อยอดให้บอกต่อเพื่อนยังไงอย่างธรรมชาติ?',
+    scene: '7. ชวนลูกค้าที่ชอบสินค้าช่วยรีวิว / แนะนำเพื่อนแบบธรรมชาติ',
+    quote: '“พี่คะ เห็นพี่กินแล้วชอบและเห็นความเปลี่ยนแปลงชัดเจนแบบนี้ พี่สนใจ ‘โปรแกรมกินฟรี’ ไหมคะ? ถ้าพี่ลองแชร์ประสบการณ์จริงหรือทำคลิปสั้นๆ เล่าให้เพื่อนฟัง แล้วเพื่อนสั่งตาม พี่สะสมสิทธิ์ได้กินดูแลตัวเองฟรีๆ หรือถ้าพี่มีเพื่อนที่กำลังมองหาวิธีดูแลสุขภาพเหมือนพี่ แนะนำให้หนูช่วยดูแลต่อได้นะคะ”',
+    why: 'เปิดประตูสู่การบอกต่อและรายได้ตาม Stage ของลูกค้าสุขภาพอย่างนุ่มนวลที่สุด (Bird’s-Eye View)',
+    kws: ['โปรแกรมกินฟรี', 'แนะเพื่อนแบบธรรมชาติ', 'Bird’s-Eye View']
+  },
+  {
+    id: 8, cat: 'เจ้าของธุรกิจ',
+    prompt: 'คุยกับเจ้าของธุรกิจที่พูดว่า “ธุรกิจพี่ก็ทำยอดขายหลายสิบล้านอยู่แล้วนะ” จะ Compare With ยังไงให้เขาหยุดคิด?',
+    scene: '8. คุยกับเจ้าของธุรกิจ / นักลงทุน (Net Profit & Uncontrolled Factor)',
+    quote: '“พี่คะ ทุกวันนี้ทำธุรกิจ ยอดขายร้อยล้านหรือสิบล้านอาจไม่สำคัญเท่า ‘กำไรสุทธิ (Net Profit)’ ที่เหลือเข้ากระเป๋าจริงๆ ถูกไหมคะ? ขาย 100 ล้านเหลือ 1 ล้าน กับขาย 10 ล้านเหลือ 1 ล้าน แบบหลังแข็งแรงกว่าเยอะเพราะไม่ต้องแบกต้นทุนจมและ Uncontrolled Factor (ปัจจัยที่ควบคุมไม่ได้) ถ้ามีอีกหนึ่งช่องทางที่พาไปถึงปลายทางเดียวกัน โดย Input น้อยกว่า ภาระผูกพันน้อยกว่า และไม่ต้องเอาเงินก้อนใหญ่ไปเสี่ยง พี่ว่าน่าสนใจไหมคะ?”',
+    why: 'ตีตรงจุดตายของนักธุรกิจด้วยการเทียบแรง/ความเสี่ยง (A) กับกำไรสุทธิปลายทาง (R)',
+    kws: ['Net Profit', 'Uncontrolled Factor', 'Risk vs Benefit']
+  },
+  {
+    id: 9, cat: 'เจ้าของธุรกิจ',
+    prompt: 'เจอเจ้าของคลินิกหรือคนมีหน้าร้านสุขภาพ จะเสนอยังไงให้เขารู้สึกว่าเราไม่ได้มาแข่ง แต่มาเพิ่มรายได้ระยะยาวให้เขา?',
+    scene: '9. คุยกับเจ้าของคลินิก / คนมีหน้าร้าน (กระเป๋าซ้าย–ขวา + Double Lock)',
+    quote: '“พี่ถือว่ามีจุดพิเศษเลยนะคะ เพราะมีหน้าร้านและฐานลูกค้าสุขภาพอยู่แล้ว ปกติลูกค้ามาซื้อแล้วกลับไปก็ยังเป็น Active Income ที่เสี่ยง Switch Brand ได้ตลอด แต่ถ้าเราเพิ่ม ‘กระเป๋าขวา’ คู่กับหน้าร้านเดิม (‘กระเป๋าซ้าย’) ด้วยระบบ Double Lock คือของดีบวกผลประโยชน์ต่างตอบแทน พอเขากินแล้วชอบเราก็อัปเกรดให้เขารับสิทธิประโยชน์ต่อยอดร่วมกัน พี่ก็ใช้หน้าร้านเดิมนี่แหละสร้างฐาน 10 คน 3 เจน เป็น Passive คู่กันได้เลยค่ะ”',
+    why: 'ให้เกียรติธุรกิจเดิมของเขา (ไม่ไปแข่ง) และชี้ให้เห็นว่าเราคือจิ๊กซอว์ที่เปลี่ยนลูกค้าขาจรเป็น Super Loyalty',
+    kws: ['กระเป๋าซ้าย–กระเป๋าขวา', 'เราคือจิ๊กซอว์', 'Double-Locked Loyalty', '10 คน 3 เจน']
+  },
+  {
+    id: 10, cat: 'ตอบข้อโต้แย้ง',
+    prompt: 'เจ้าของร้านคาเฟ่มองว่าการเริ่มต้นซื้อชุดสินค้าคือ “ค่าใช้จ่าย” ที่แพง จะ Shift Mindset ยังไงให้เชื่อมกับอาชีพเขา?',
+    scene: '10. คู่สนทนายังมองว่าเป็น “ค่าใช้จ่าย” (Compare With อาชีพเขา — คาเฟ่ผงมัทฉะ)',
+    quote: '“มันก็เหมือนเวลาพี่ลงทุนซื้อผงมัทฉะเข้ามาไว้ในคาเฟ่เลยค่ะ ช่วงกล่องแรกก็เหมือนการซื้อวัตถุดิบตั้งต้นที่ต้องชงขายหลายแก้วก่อนถึงจะคืนทุนและเห็นกำไร ของเราก็เหมือนกันค่ะ ถ้ามองเป็นค่าใช้จ่าย หลักพันยังว่าแพง แต่ถ้ามองเป็น ‘การลงทุน (Invest)’ เพื่อดูแลสุขภาพตัวเองและเปิดสิทธิ์สะสมคะแนน พอครบเกณฑ์ปุ๊บส่วนที่เกินก็เริ่มสร้างกำไรกลับคืนมาให้พี่ทันที — ได้ทั้งสุขภาพ ได้ทั้งโอกาส เกินคุ้มสองเด้งเลยค่ะ”',
+    why: 'พาคู่สนทนามา “อ่านหนังสือหน้าเดียวกัน” (Expense → Invest) โดยเชื่อมโยงกับสิ่งที่เขาคุ้นเคยในอาชีพจริง',
+    kws: ['หนังสือหน้าเดียวกัน', 'Expense → Invest', 'Compare With', 'เกินคุ้มสองเด้ง']
+  },
+  {
+    id: 11, cat: 'ตอบข้อโต้แย้ง',
+    prompt: 'คู่สนทนาบอกว่า “งานประจำพี่ก็ยุ่งจะตายอยู่แล้ว พี่ไม่มีเวลามาเรียนหรือทำเพิ่มหรอก” จะตอบด้วย FFF ยังไง?',
+    scene: '11. คู่สนทนาบอกว่า “ไม่มีเวลา / ยุ่งมาก” (FFF + Compare With 20 วัน vs 4 วัน)',
+    quote: '“เข้าใจเลยค่ะพี่ ช่วงก่อนหนูก็ยุ่งมากเหมือนกัน (Feel) หลายคนที่ทำอยู่ตอนนี้ตอนแรกก็พูดเหมือนกันเป๊ะเลยว่าไม่มีเวลา (Felt) แต่พอลองเทียบดูว่าปกติเราทำงานประจำเดือนละ 20 วัน ที่นี่ขอแค่จัดเวลาเรียนรู้เดือนละ 4 ครั้ง ‘เพื่อ’ เอาทักษะและระบบไปสร้างรายได้เสริมและคืนเวลาให้ชีวิตในวันข้างหน้า เขากลับรู้สึกว่าคุ้มมากและจัดเวลาได้ง่ายขึ้นเยอะเลยค่ะ (Found)”',
+    why: 'ไม่โต้เถียงแต่รับฟังให้วางเกราะ แล้วเทียบสัดส่วนเวลาให้ดูเล็กและคุ้มค่ามากเมื่อเทียบกับปลายทาง',
+    kws: ['FFF (Feel–Felt–Found)', 'Compare With (20 วัน vs 4 วัน)', 'คำว่า เพื่อ']
+  },
+  {
+    id: 12, cat: 'ตอบข้อโต้แย้ง',
+    prompt: 'คุยจบแล้วคู่สนทนาพูดว่า “เดี๋ยวพี่ขอเอาไปศึกษาข้อมูลดูก่อนนะ” จะเช็กจุดติดและปิดก้าวถัดไปยังไง?',
+    scene: '12. คู่สนทนาบอกว่า “ขอศึกษาข้อมูลก่อน” (เช็กจุดติด + ลดก้าวแรก)',
+    quote: '“ได้เลยค่ะพี่ มีข้อมูลส่วนไหนที่พี่อยากดูเพิ่มเป็นพิเศษไหมคะ เดี๋ยวหนูเปิดให้ดูตรงนี้เลยจะได้เคลียร์สบายใจ … (หากเปิดให้ดูแล้วยังยื้อ) … ไม่เป็นไรเลยค่ะพี่ ไม่ต้องรีบเริ่มก้อนใหญ่ งั้นเรามาเริ่มก้าวเล็กๆ จากเซตทดลองสั้นๆ หรือลงทะเบียน Affiliate 250 บาท ไว้ก่อน หรือวันไหนสะดวกไปดูบรรยากาศหน้างานจริงด้วยกันก่อนก็ได้ค่ะ”',
+    why: 'แยกให้ออกว่าติดข้อมูลหรือติดงบ แล้วลดขนาดก้าวแรกให้เขาเดินต่อได้โดยไม่เสียความสัมพันธ์',
+    kws: ['เช็กจุดติด (ข้อมูล vs งบ)', 'พันคือมาตรฐาน หมื่นคือของแถม', 'Affiliate 250 บาท']
+  },
+  {
+    id: 13, cat: 'อัปเกรด Vision',
+    prompt: 'คุยกับคนทำงานประจำวัย 45–55 ปีที่กำลังจะเกษียณในอีก 5–10 ปี จะใช้ R+ คู่ R- ปลุกภาพอนาคตยังไง?',
+    scene: '13. คุยกับคนวัย 40–50+ / คนใกล้เกษียณ (R+ คู่ R- แบบ Sliding Doors)',
+    quote: '“ลองนึกภาพเหมือนหนังเรื่อง Sliding Doors นะคะพี่ พอถึงวัยเกษียณรายรับประจำจะหยุดลงทันทีแต่รายจ่ายไม่หยุด ถ้าเราต้องลดคุณภาพชีวิตลงมันก็คงไม่สนุก แต่ถ้าวันนี้พี่จัดเวลามาสร้างอีกกระเป๋าหนึ่งคู่ขนานไว้ก่อน พอถึงวันนั้นพี่จะมี ‘รอยต่อการเกษียณที่เนียนกริบ’ มีทั้งเงิน เวลา และสุขภาพครบทุกแท่ง โดยไม่ต้องรอให้ถูกบังคับให้หยุด แบบนี้เอาไหมคะ?”',
+    why: 'ใช้ Retirement Projection และ R- เชิงสร้างสรรค์คู่กับภาพอนาคตที่ดี (R+) เพื่อกระตุ้นให้ตัดสินใจเริ่มวันนี้',
+    kws: ['Sliding Doors', 'เกษียณไร้รอยต่อ', 'R+ คู่ R-', 'ครบทุกแท่ง']
+  },
+  {
+    id: 14, cat: 'โค้ชทีม/ผู้นำ',
+    prompt: 'ลูกทีมบอกว่าช่วงนี้คิวแน่น ขอเลื่อนนัดไม่เข้างานฟังก์ชัน/ไม่มาเจอบรรยากาศระบบ จะตอบกลับแบบสะกิดความเป็นผู้นำยังไง?',
+    scene: '14. ชวนเข้างานฟังก์ชัน (Experience) & แก้เกมเมื่อขอเลื่อนนัด',
+    quote: '“เข้าใจเลยค่ะว่าช่วงนี้คิวแน่น แต่ถามตรงๆ นะคะ ถ้าวันหนึ่งเราต้องไปสร้างทีมของตัวเอง บรรยากาศการทำงานกับระบบแบบนี้ เราควรเป็นคนมาเห็นด้วยตาตัวเองก่อน หรือปล่อยให้เพื่อนเรามาเห็นทีหลังดีคะ?”',
+    why: 'เคลื่อนคนเข้าสู่การอัปเกรดด้วย Experience และสะกิดความเป็นผู้นำให้เขาจัดลำดับความสำคัญเอง',
+    kws: ['อัปเกรดด้วย Experience', 'มาแล้วได้อะไร / เพื่ออะไร', 'Leadership Ownership']
+  },
+  {
+    id: 15, cat: 'โค้ชทีม/ผู้นำ',
+    prompt: 'อยากเรียก Commitment จากแกนนำให้เอาจริง ล็อกตาราง และห้ามดับไฟเองตอนปลายเดือน พูดแบบพี่ซี่ยังไง?',
+    scene: '15. เรียก Commitment + ปรับภาษาในหัว + กันดับไฟปลายเดือน',
+    quote: '[เรียก Commitment แบบให้เกียรติเวลา]\n“เวลาของพี่ก็สำคัญ เวลาของหนูก็สำคัญ ดังนั้นถ้าเราตกลงจะใช้เวลาร่วมกันทำงานนี้ สถานเดียวคือต้องได้ผลลัพธ์ตามเป้าที่พี่อยากได้นะคะ”\n\n[คำถามเลือกฝั่ง]\n“สมมติพี่มีทีมอยู่ 2 ฝั่ง ฝั่งเอาจริงกับฝั่งไม่เอาจริง ถ้ามีเวลาจำกัดพี่จะช่วยฝั่งไหนคะ? … แล้ววันนี้พี่เลือกอยู่ฝั่งไหนคะ? งั้นเรามาล็อกตารางลงมือทำร่วมกันเลยนะ”\n\n[กันดับไฟปลายเดือน]\n“ห้ามดับไฟเองตอนปลายเดือนนะ สู้จนวันสุดท้ายเพื่อส่งแรงเหวี่ยง Momentum ไปเก็บยอดตั้งแต่วันแรกของเดือนหน้าทันที!”',
+    why: 'คัดกรองคนเอาจริงอย่างสุภาพแต่เด็ดขาด สร้างความรับผิดชอบร่วมกัน (Make It Happen) และทำลายวงจรท้อปลายเดือน',
+    kws: ['จริงจังแต่ไม่เครียด', 'ฝั่งเอาจริง vs ไม่เอาจริง', 'Make It Happen', 'Momentum ปลายเดือน']
+  }
+];
+
+let activeCat = 'ทั้งหมด';
+let drillIdx = 0;
+let timerSec = 600;
+let timerRef = null;
+let timerPreset = 600;
+
+/* Font Size Controller (persisted) */
+function setFontSize(cls) {
+  document.documentElement.classList.remove('fs-sm', 'fs-md', 'fs-lg', 'fs-xl');
+  document.documentElement.classList.add(cls);
+  document.querySelectorAll('.fs-btn').forEach(b => b.classList.toggle('active', b.dataset.fs === cls));
+  try { localStorage.setItem('pepsi_manual_fs', cls); } catch {}
+}
+
+function showSec(id) {
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  document.querySelectorAll('.nav-pill, .b-tab').forEach(b => b.classList.toggle('active', b.dataset.sec === id));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderPillars(list, elId) {
+  document.getElementById(elId).innerHTML = list.map(p => `
+    <div class="pillar-card">
+      <div class="pillar-head">
+        <h3 class="pillar-title">${p.title}</h3>
+        <span class="pillar-badge">${p.num}</span>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-cell"><b>📌 พี่ซี่สอนเรื่องอะไร</b>${p.what}</div>
+        <div class="meta-cell"><b>💡 สอนเพราะอะไร</b>${p.why}</div>
+        <div class="meta-cell"><b>🎯 ใช้ในสถานการณ์ไหน</b>${p.when}</div>
+      </div>
+      <div class="rp-quote" style="font-size:0.9rem; margin:8px 0 6px;">🗣️ ${p.quote}</div>
+      <div class="kw-strip">${p.kws.map(k => `<span class="kw-chip">🔑 ${k}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+function renderCats() {
+  const cats = ['ทั้งหมด', 'ลูกค้า/สินค้า', 'เปิดใจ/STP', 'อัปเกรด Vision', 'เจ้าของธุรกิจ', 'ตอบข้อโต้แย้ง', 'โค้ชทีม/ผู้นำ'];
+  document.getElementById('rpCats').innerHTML = cats.map(c => `
+    <button class="cat-btn ${activeCat === c ? 'active' : ''}" onclick="activeCat='${c}'; renderCats(); renderRoleplays();">${c}</button>
+  `).join('');
+}
+
+function renderRoleplays() {
+  const q = (document.getElementById('rpSearch').value || '').trim().toLowerCase();
+  const filtered = ROLEPLAYS.filter(r => {
+    const matchCat = (activeCat === 'ทั้งหมด' || r.cat === activeCat);
+    const hay = (r.scene + ' ' + r.quote + ' ' + r.why + ' ' + r.kws.join(' ')).toLowerCase();
+    return matchCat && (!q || hay.includes(q));
+  });
+  if (!filtered.length) {
+    document.getElementById('roleplayList').innerHTML = `<div class="pillar-card" style="text-align:center; color:var(--muted);">ไม่พบสถานการณ์ที่ค้นหา ลองเปลี่ยนคำค้นหรือกดเลือกหมวด “ทั้งหมด” นะคะ</div>`;
+    return;
+  }
+  document.getElementById('roleplayList').innerHTML = filtered.map(r => `
+    <div class="rp-card">
+      <div class="rp-top">
+        <div>
+          <span class="pillar-badge" style="margin-bottom:5px; display:inline-block;">${r.cat}</span>
+          <h3 class="rp-scene">${r.scene}</h3>
+        </div>
+        <button class="btn btn-copy" onclick="copyText(${r.id})">📋 คัดลอก</button>
+      </div>
+      <div class="rp-quote">${r.quote}</div>
+      <div class="rp-why"><b>🎯 พูดเรื่องนี้เพื่ออะไร:</b> ${r.why}</div>
+      <div class="kw-strip">${r.kws.map(k => `<span class="kw-chip">🔑 ${k}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+/* Workshop Timer */
+function updateTimerUI() {
+  const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+  const s = String(timerSec % 60).padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+}
+function setTimer(sec) {
+  stopTimer();
+  timerPreset = sec;
+  timerSec = sec;
+  updateTimerUI();
+}
+function toggleTimer() {
+  if (timerRef) { stopTimer(); return; }
+  if (timerSec <= 0) timerSec = timerPreset;
+  document.getElementById('btnTimerToggle').textContent = '⏸ พักเวลา';
+  timerRef = setInterval(() => {
+    timerSec--;
+    updateTimerUI();
+    if (timerSec <= 0) {
+      stopTimer();
+      showToast('⏰ หมดเวลาซ้อมรอบนี้แล้ว! สลับคู่และให้คะแนนดาวกันค่ะ');
+    }
+  }, 1000);
+}
+function stopTimer() {
+  clearInterval(timerRef);
+  timerRef = null;
+  document.getElementById('btnTimerToggle').textContent = '▶ เริ่มจับเวลา';
+}
+function resetTimer() {
+  stopTimer();
+  timerSec = timerPreset;
+  updateTimerUI();
+}
+function toggleWsCheck(cb) {
+  cb.closest('.ws-step').classList.toggle('checked', cb.checked);
+}
+function setStars(n) {
+  const labels = ['', '1 ดาว · เริ่มต้นได้ดี ซ้อมอีก 2 รอบคล่องขึ้นแน่นอน!', '2 ดาว · จับแกนได้แล้ว เติมคำว่า "เพื่อ" อีกนิด', '3 ดาว · สื่อสารชัดเจน เริ่มเข้าปากแล้ว!', '4 ดาว · ลื่นไหล มั่นคง ใกล้เข้าเส้นแล้วค่ะ', '5 ดาว · เข้าเส้น! พร้อมลงสนามจริงและสอนต่อได้แล้ว!'];
+  document.querySelectorAll('.star-btn').forEach((b, i) => b.classList.toggle('lit', i < n));
+  document.getElementById('starLabel').textContent = labels[n];
+}
+
+/* Workshop Interactive Drill */
+function renderDrill() {
+  const item = ROLEPLAYS[drillIdx];
+  document.getElementById('drillBadge').textContent = `โจทย์ฝึกพูด #${item.id} · ${item.cat}`;
+  document.getElementById('drillPrompt').textContent = '💬 สถานการณ์: ' + item.prompt;
+  document.getElementById('drillQuote').textContent = item.quote;
+  document.getElementById('drillWhy').innerHTML = `<b>🎯 พูดเพื่ออะไร:</b> ${item.why}`;
+  document.getElementById('drillKws').innerHTML = item.kws.map(k => `<span class="kw-chip">🔑 ${k}</span>`).join('');
+  document.getElementById('drillAnswer').classList.remove('show');
+  document.getElementById('btnReveal').textContent = '👀 ดูเฉลยภาษาพี่ซี่ + เหตุผล';
+}
+function nextDrill() {
+  let next = Math.floor(Math.random() * ROLEPLAYS.length);
+  if (next === drillIdx) next = (drillIdx + 1) % ROLEPLAYS.length;
+  drillIdx = next;
+  renderDrill();
+}
+function toggleDrillAnswer() {
+  const box = document.getElementById('drillAnswer');
+  const open = box.classList.toggle('show');
+  document.getElementById('btnReveal').textContent = open ? '🙈 ซ่อนเฉลยเพื่อซ้อมพูดเอง' : '👀 ดูเฉลยภาษาพี่ซี่ + เหตุผล';
+}
+function copyCurrentDrill() {
+  copyString(ROLEPLAYS[drillIdx].quote);
+}
+
+/* Copy Helpers */
+function copyText(id) {
+  const r = ROLEPLAYS.find(x => x.id === id);
+  if (r) copyString(r.quote);
+}
+function copyString(str) {
+  const done = () => showToast('✓ คัดลอกบทพูดภาษาพี่ซี่แล้วค่ะ');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(str).then(done).catch(() => fallbackCopy(str, done));
+  } else {
+    fallbackCopy(str, done);
+  }
+}
+function fallbackCopy(text, cb) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try { document.execCommand('copy'); } catch {}
+  document.body.removeChild(ta); cb();
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+/* Init */
+try {
+  const savedFs = localStorage.getItem('pepsi_manual_fs');
+  if (savedFs) setFontSize(savedFs);
+} catch {}
+renderPillars(PILLARS_MINDSET, 'mindsetList');
+renderPillars(PILLARS_SYSTEM, 'systemList');
+renderCats();
+renderRoleplays();
+renderDrill();
+</script>
+</body>
+</html>
