@@ -1204,11 +1204,45 @@
     <div class="hero">
       <span class="eyebrow">HUMAN ASSET ROADMAP · เส้นทางปั้นผู้นำ 1 คน (STEP 0 → STEP 5)</span>
       <h2>Checklist เส้นทางสร้าง Human Asset 1 คน ตามสูตรเป๊ปซี่</h2>
-      <p>เช็กให้รู้ทันทีว่าคนหนึ่งคนที่กำลังดูแลอยู่ <b>ตอนนี้อยู่ Step ไหน (0–5)</b> · มีจุดไหนระหว่างทางที่ <b>ยังทำไม่เสร็จหรือข้ามไป</b> เพื่อไม่หลงทางและไม่ปล่อยให้คนหลุดมือกลางทางค่ะ</p>
+      <p>เพิ่มรายชื่อได้ไม่จำกัด (ไม่ทับกัน) · แตะที่ชื่อเพื่อสลับดูว่าแต่ละคน <b>อยู่ Step ไหน (0–5)</b> และ <b>ยังค้างจุดไหนอยู่</b> ค่ะ</p>
+    </div>
+
+    <!-- CASE SELECTOR ON VERY TOP (100% LOCAL-ONLY IN USER'S OWN PHONE) -->
+    <div class="case-bar" style="border-color:var(--sage); box-shadow:0 4px 14px rgba(38,94,82,0.08);">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <b id="caseCountLabel" style="font-size:0.95rem; color:var(--ink);">👥 รายชื่อที่บันทึกไว้ทั้งหมด (1 คน) — แตะชื่อเพื่อสลับดู</b>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn" onclick="copyAllCasesSummary()" style="font-size:0.75rem; padding:4px 9px;">📋 สรุปทุกคน</button>
+          <button class="btn" onclick="deleteActiveCase()" style="font-size:0.75rem; padding:4px 9px;">🗑️ ลบคนนี้</button>
+        </div>
+      </div>
+      <div id="caseChips" class="case-chips"></div>
+      <div class="case-add-row">
+        <input id="newCaseName" class="case-input" type="text" placeholder="พิมพ์ชื่อเล่น/รหัสคนใหม่ แล้วกด + เพิ่มคนใหม่" maxlength="36" />
+        <select id="newCaseRoute" class="route-select" aria-label="สายเริ่มต้น">
+          <option value="health">สายสุขภาพ (เริ่มจากสินค้า)</option>
+          <option value="biz">สายธุรกิจ (เริ่มจาก STP)</option>
+        </select>
+        <button class="btn btn-sage" onclick="addCase()">+ เพิ่มคนใหม่</button>
+      </div>
+      <div class="privacy-note">🔒 <span>ข้อมูลทุกรายชื่อเก็บแยกไม่ทับกันเฉพาะในเบราว์เซอร์เครื่องนี้ (Local-Only) · <b>แนะนำเปิดใน Chrome หรือ Safari เดิมทุกครั้ง</b> (หากสลับเปิดระหว่างแอป LINE กับ Chrome ข้อมูลจะอยู่คนละที่กันค่ะ)</span></div>
+    </div>
+
+    <!-- LIVE STATUS & GAP FINDER BANNER -->
+    <div id="statusBanner" class="status-banner"></div>
+
+    <!-- STEP-BY-STEP CHECKLIST CARDS (STEP 0 -> STEP 5) -->
+    <div id="journeySteps"></div>
+
+    <!-- CASE NOTE CARD -->
+    <div class="pillar-card">
+      <h3 class="pillar-title" style="margin-bottom:4px;">📝 บันทึกนัดครั้งถัดไป / จุดสังเกตเฉพาะเคสนี้</h3>
+      <div style="font-size:0.8rem; color:var(--muted);">จดเก็บไว้ในเครื่อง เช่น นัดเจอครั้งที่ 2 วันไหน · เขาชอบ/ติดขัดจุดไหน · เป้าหมาย (R) ของเขาคืออะไร</div>
+      <textarea id="caseNoteBox" class="case-note-box" placeholder="พิมพ์บันทึกสั้นๆ ของเคสนี้ (บันทึกอัตโนมัติในเครื่อง)..." oninput="saveCaseNote(this.value)"></textarea>
     </div>
 
     <!-- 2 MATCHING DIAMOND MAP INFOGRAPHICS FOR LINE SHARING -->
-    <div class="deck-wrap">
+    <div class="deck-wrap" style="margin-top:12px;">
       <div class="deck-header">
         <h3>📸 ภาพ Infographic สรุปเส้นทาง &amp; 6 แนวการคิด (เข้าชุด Diamond Map)</h3>
         <span class="pillar-badge">แตะขยาย · กดเซฟส่ง LINE ผู้นำ</span>
@@ -1231,37 +1265,6 @@
           <div class="zoom-thumb"><img src="images/08-six-mindsets-gaps.jpg" alt="Infographic 6 แนวการคิดหลัก และ 6 จุดแดงห้ามข้าม" loading="lazy" /></div>
         </div>
       </div>
-    </div>
-
-    <!-- CASE SELECTOR (100% LOCAL-ONLY IN USER'S OWN PHONE) -->
-    <div class="case-bar">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-        <b style="font-size:0.9rem; color:var(--ink);">👤 เลือกเคสที่กำลังติดตาม (บันทึกแยกเป็นรายคนได้)</b>
-        <button class="btn" onclick="deleteActiveCase()" style="font-size:0.75rem; padding:4px 9px;">🗑️ ลบเคสนี้</button>
-      </div>
-      <div id="caseChips" class="case-chips"></div>
-      <div class="case-add-row">
-        <input id="newCaseName" class="case-input" type="text" placeholder="พิมพ์ชื่อเล่น/รหัสเคสใหม่ เช่น คุณ ก. · เคสสุขภาพ 1" maxlength="36" />
-        <select id="newCaseRoute" class="route-select" aria-label="สายเริ่มต้น">
-          <option value="health">สายสุขภาพ (เริ่มจากสินค้า)</option>
-          <option value="biz">สายธุรกิจ (เริ่มจาก STP)</option>
-        </select>
-        <button class="btn btn-sage" onclick="addCase()">+ เพิ่มเคส</button>
-      </div>
-      <div class="privacy-note">🔒 <span>ข้อมูลชื่อเคสและติ๊กถูกทั้งหมดเก็บเฉพาะในมือถือเครื่องนี้เท่านั้น (Local-Only) ไม่ส่งขึ้นเซิร์ฟเวอร์ใดๆ</span></div>
-    </div>
-
-    <!-- LIVE STATUS & GAP FINDER BANNER -->
-    <div id="statusBanner" class="status-banner"></div>
-
-    <!-- STEP-BY-STEP CHECKLIST CARDS (STEP 0 -> STEP 5) -->
-    <div id="journeySteps"></div>
-
-    <!-- CASE NOTE CARD -->
-    <div class="pillar-card">
-      <h3 class="pillar-title" style="margin-bottom:4px;">📝 บันทึกนัดครั้งถัดไป / จุดสังเกตเฉพาะเคสนี้</h3>
-      <div style="font-size:0.8rem; color:var(--muted);">จดเก็บไว้ในเครื่อง เช่น นัดเจอครั้งที่ 2 วันไหน · เขาชอบ/ติดขัดจุดไหน · เป้าหมาย (R) ของเขาคืออะไร</div>
-      <textarea id="caseNoteBox" class="case-note-box" placeholder="พิมพ์บันทึกสั้นๆ ของเคสนี้ (บันทึกอัตโนมัติในเครื่อง)..." oninput="saveCaseNote(this.value)"></textarea>
     </div>
   </section>
 
@@ -1931,17 +1934,30 @@ ${gapLines}${cur.note ? '\n• บันทึกเพิ่มเติม: ' 
   copyString(summary);
 }
 
+function copyAllCasesSummary() {
+  const lines = clState.cases.map((c, idx) => {
+    const st = analyzeCase(c);
+    const curTxt = st.isComplete ? 'ครบทุกด่าน (100%)' : `Step ${st.activeStep} · ${JOURNEY_STEPS[st.activeStep].short} (${st.pct}%)`;
+    return `${idx + 1}. ${c.name} — ${curTxt}`;
+  }).join('\n');
+  copyString(`🧭 สรุปรายชื่อเส้นทางปั้น Human Asset ทั้งหมด (${clState.cases.length} คน)\n${lines}`);
+}
+
 function renderChecklist() {
   const cur = getActiveCase();
   const st = analyzeCase(cur);
 
-  // 1. Case Chips
+  // 1. Case Count + Case Chips (always visible at top!)
+  const lblEl = document.getElementById('caseCountLabel');
+  if (lblEl) {
+    lblEl.textContent = `👥 รายชื่อที่บันทึกไว้ทั้งหมด (${clState.cases.length} คน) — แตะที่ชื่อเพื่อสลับดู`;
+  }
   document.getElementById('caseChips').innerHTML = clState.cases.map(c => {
     const info = analyzeCase(c);
     const lbl = info.isComplete ? '✓ ครบ' : `Step ${info.activeStep}`;
     return `<button class="case-chip ${c.id === cur.id ? 'active' : ''}" onclick="selectCase('${c.id}')">
-      <span>${escHtml(c.name)}</span>
-      <span style="opacity:0.8; font-size:0.74rem;">(${lbl} · ${info.pct}%)</span>
+      <span>${c.id === cur.id ? '● ' : ''}${escHtml(c.name)}</span>
+      <span style="opacity:0.85; font-size:0.74rem;">(${lbl} · ${info.pct}%)</span>
     </button>`;
   }).join('');
 
