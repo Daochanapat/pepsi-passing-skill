@@ -419,6 +419,53 @@
       border-color: var(--sage);
       color: #FFF;
     }
+    .case-select-big {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 2px solid var(--sage);
+      background: var(--sage-soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin: 8px 0 10px;
+      cursor: pointer;
+    }
+    .case-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 0 0 12px;
+    }
+    .case-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #F9FBFA;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .case-row.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFF;
+    }
+    .case-row-meta {
+      font-size: 0.76rem;
+      font-weight: 600;
+      opacity: 0.88;
+      white-space: nowrap;
+    }
     .case-add-row {
       display: flex;
       gap: 6px;
@@ -1210,15 +1257,18 @@
     <!-- CASE SELECTOR ON VERY TOP (100% LOCAL-ONLY IN USER'S OWN PHONE) -->
     <div class="case-bar" style="border-color:var(--sage); box-shadow:0 4px 14px rgba(38,94,82,0.08);">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-        <b id="caseCountLabel" style="font-size:0.95rem; color:var(--ink);">👥 รายชื่อที่บันทึกไว้ทั้งหมด (1 คน) — แตะชื่อเพื่อสลับดู</b>
+        <b id="caseCountLabel" style="font-size:0.95rem; color:var(--ink);">👥 รายชื่อที่บันทึกไว้ทั้งหมด (1 คน)</b>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button class="btn" onclick="copyAllCasesSummary()" style="font-size:0.75rem; padding:4px 9px;">📋 สรุปทุกคน</button>
           <button class="btn" onclick="deleteActiveCase()" style="font-size:0.75rem; padding:4px 9px;">🗑️ ลบคนนี้</button>
         </div>
       </div>
-      <div id="caseChips" class="case-chips"></div>
+      <!-- Big Native Dropdown Switcher (Tap anywhere on this box to pick any person!) -->
+      <select id="caseSelect" class="case-select-big" aria-label="แตะเพื่อสลับดูรายชื่อคนอื่น" onchange="selectCase(this.value)"></select>
+      <!-- Full-Width Clickable List of ALL Saved People -->
+      <div id="caseChips" class="case-list"></div>
       <div class="case-add-row">
-        <input id="newCaseName" class="case-input" type="text" placeholder="พิมพ์ชื่อเล่น/รหัสคนใหม่ แล้วกด + เพิ่มคนใหม่" maxlength="36" />
+        <input id="newCaseName" class="case-input" type="text" placeholder="พิมพ์ชื่อเล่นคนใหม่ แล้วกด + เพิ่มคนใหม่" maxlength="36" onkeydown="if(event.key==='Enter'){event.preventDefault();addCase();}" />
         <select id="newCaseRoute" class="route-select" aria-label="สายเริ่มต้น">
           <option value="health">สายสุขภาพ (เริ่มจากสินค้า)</option>
           <option value="biz">สายธุรกิจ (เริ่มจาก STP)</option>
@@ -1830,13 +1880,21 @@ function addCase() {
     return;
   }
   const route = document.getElementById('newCaseRoute').value || 'health';
+  // If only the untouched demo case exists, cleanly replace it with the user's first real person
+  if (clState.cases.length === 1 && clState.cases[0].id === 'demo') {
+    const d = clState.cases[0];
+    const hasTicks = Object.values(d.checks || {}).some(Boolean);
+    if (!hasTicks && !(d.note || '').trim()) {
+      clState.cases = [];
+    }
+  }
   const id = 'c_' + Date.now();
   clState.cases.push({ id, name, route, checks: {}, note: '' });
   clState.activeId = id;
   inp.value = '';
   saveChecklistState();
   renderChecklist();
-  showToast('✓ เพิ่มเคส "' + name + '" เรียบร้อยแล้วค่ะ');
+  showToast('✓ เพิ่ม "' + name + '" แล้ว (รวมทั้งหมด ' + clState.cases.length + ' คน)');
 }
 
 function selectCase(id) {
@@ -1947,17 +2005,26 @@ function renderChecklist() {
   const cur = getActiveCase();
   const st = analyzeCase(cur);
 
-  // 1. Case Count + Case Chips (always visible at top!)
+  // 1. Case Count + Native Dropdown + Full-Width Clickable Rows (100% clear on mobile!)
   const lblEl = document.getElementById('caseCountLabel');
   if (lblEl) {
-    lblEl.textContent = `👥 รายชื่อที่บันทึกไว้ทั้งหมด (${clState.cases.length} คน) — แตะที่ชื่อเพื่อสลับดู`;
+    lblEl.textContent = `👥 รายชื่อที่บันทึกไว้ทั้งหมด (${clState.cases.length} คน)`;
   }
-  document.getElementById('caseChips').innerHTML = clState.cases.map(c => {
+  const selEl = document.getElementById('caseSelect');
+  if (selEl) {
+    selEl.innerHTML = clState.cases.map((c, idx) => {
+      const info = analyzeCase(c);
+      const lbl = info.isComplete ? 'ครบทุกด่าน' : `Step ${info.activeStep}`;
+      return `<option value="${c.id}" ${c.id === cur.id ? 'selected' : ''}>📂 ${idx + 1}. ${escHtml(c.name)} (${lbl} · ${info.pct}%)</option>`;
+    }).join('');
+  }
+  document.getElementById('caseChips').innerHTML = clState.cases.map((c, idx) => {
     const info = analyzeCase(c);
     const lbl = info.isComplete ? '✓ ครบ' : `Step ${info.activeStep}`;
-    return `<button class="case-chip ${c.id === cur.id ? 'active' : ''}" onclick="selectCase('${c.id}')">
-      <span>${c.id === cur.id ? '● ' : ''}${escHtml(c.name)}</span>
-      <span style="opacity:0.85; font-size:0.74rem;">(${lbl} · ${info.pct}%)</span>
+    const isAct = c.id === cur.id;
+    return `<button class="case-row ${isAct ? 'active' : ''}" onclick="selectCase('${c.id}')">
+      <span>${idx + 1}. ${escHtml(c.name)}</span>
+      <span class="case-row-meta">${lbl} · ${info.pct}% ${isAct ? '· กำลังดูอยู่' : '· แตะเปิด →'}</span>
     </button>`;
   }).join('');
 
